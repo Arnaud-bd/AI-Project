@@ -1,13 +1,40 @@
 #pragma once
 #include "Entity.h"
+#include "StateMachine.h"
 enum Tag;
 
 class RugbyMen :public Entity
 {
-public:
+	StateMachine<RugbyMen> mStateMachine;
 
-	void  OnInitialize();	   
+	enum State
+	{
+		Attacking,
+		Defending,
+		Passing,
+		HasBall,
+
+		Count
+	};
+
+public:
+	RugbyMen();
 
 	void SetInTeam(bool id);
+
+protected:
+
+	void OnInitialize() override;
+	void OnUpdate() override;
+
+	friend class RugbyMenAction_Attacking;
+	friend class RugbyMenAction_Defending;
+	friend class RugbyMenAction_Passing;
+	friend class RugbyMenAction_HasBall;
+
+	friend class RugbyMenCondition_EnemiesNear;
+	friend class RugbyMenCondition_AlliesNear;
+	friend class RugbyMenCondition_EnemiesGotBall;
+	friend class RugbyMenCondition_GotBall;
 };
 

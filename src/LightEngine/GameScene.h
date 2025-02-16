@@ -16,7 +16,6 @@ public:
 	{
 		RED,
 		BLUE,
-		HASBALL
 	};
 
 	Zone mZone[3];

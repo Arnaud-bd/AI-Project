@@ -6,6 +6,7 @@
 
 #define NUMBER_OF_AREA 3 
 #define NUMBER_OF_GOAL 2
+#define RUGBYMEN_COUNT 10
 
 void GameScene::OnInitialize()
 {
@@ -18,11 +19,10 @@ void GameScene::OnInitialize()
 	int yMinGoal = yMinZone;
 	int xMaxZone = width  ;
 	int yMaxZone = height / 2 ;
-	int xMaxGoal = width / 6 ;
+	int xMaxGoal = width / 10 ;
 	int yMaxGoal = height ;
 
-	RugbyMen* rubgy[6];
-
+	RugbyMen* rubgy[RUGBYMEN_COUNT];
 
 	for (int  i = 0; i < NUMBER_OF_AREA; i++)
 	{
@@ -33,14 +33,13 @@ void GameScene::OnInitialize()
 	for (int i = 0; i < NUMBER_OF_GOAL; i++)
 	{
 		mGoal[i] = { xMinGoal,yMinGoal,xMaxGoal,yMaxGoal };
-		xMinGoal += width / 6 * 5;
+		xMinGoal += xMaxGoal * 9;
 	}
 
-	for (int i = 0; i < 6; i++)
+	for (int i = 0; i < RUGBYMEN_COUNT; i++) //Changer le spawn des RugbyMen
 	{
 		rubgy[i] = CreateEntity<RugbyMen>(50.f, sf::Color::Red);		  
 		rubgy[i]->SetInTeam(Tag::RED);
-
 	}
 
 }
