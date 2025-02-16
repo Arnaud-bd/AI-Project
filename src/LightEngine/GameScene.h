@@ -25,9 +25,9 @@ private:
 
 public:
 	
-	void OnInitialize();
-	void OnEvent(const sf::Event& event);
-	void OnUpdate();
+	void OnInitialize() override;
+	void OnEvent(const sf::Event& event) override;
+	void OnUpdate() override;
 
 };
 
