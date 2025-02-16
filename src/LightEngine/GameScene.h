@@ -15,7 +15,7 @@ public:
 	enum Tag
 	{
 		RED,
-		BLUE,
+		GREEN,
 	};
 
 	Zone mZone[3];
