@@ -16,7 +16,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 {
 	//Attacking
 	{
-		Action<RugbyMenAction_Attacking>* pAttacking = mStateMachine.CreateAction<Action<RugbyMenAction_Attacking>>(State::Attacking);
+		RugbyMenAction_Attacking* pAttacking = mStateMachine.CreateAction<RugbyMenAction_Attacking>(State::Attacking);
 
 		//-> Defending
 		{
@@ -35,7 +35,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 
 	//Defending
 	{
-		Action<RugbyMenAction_Defending>* pDefending= mStateMachine.CreateAction<Action<RugbyMenAction_Defending>>(State::Defending);
+		RugbyMenAction_Defending* pDefending= mStateMachine.CreateAction<RugbyMenAction_Defending>(State::Defending);
 
 		//-> Attacking
 		{
@@ -54,7 +54,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 
 	//Passing
 	{
-		Action<RugbyMenAction_Passing>* pPassing= mStateMachine.CreateAction<Action<RugbyMenAction_Passing>>(State::Passing);
+		RugbyMenAction_Passing* pPassing= mStateMachine.CreateAction<RugbyMenAction_Passing>(State::Passing);
 
 		//-> Attacking
 		{
@@ -66,7 +66,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 
 	//HasBall
 	{
-		Action<RugbyMenAction_HasBall>* pHasBall = mStateMachine.CreateAction<Action<RugbyMenAction_HasBall>>(State::HasBall);
+		RugbyMenAction_HasBall* pHasBall = mStateMachine.CreateAction<RugbyMenAction_HasBall>(State::HasBall);
 
 		//-> Defending
 		{
