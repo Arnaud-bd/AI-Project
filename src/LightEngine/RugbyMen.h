@@ -30,6 +30,7 @@ public:
 	void ReceiveBall();
 	void SetZones(Zone* _zone, Zone* _goal);
 	bool RugbyHasBall();
+	const char* GetStateName(State state) const;
 
 protected:
 

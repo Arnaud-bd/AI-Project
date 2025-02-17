@@ -4,6 +4,8 @@
 #include "RugbymenAction.h"
 #include "RugbyMenCondition.h"
 
+#include "Debug.h"
+
 void RugbyMen::OnInitialize()
 {
 	//StartGame
@@ -102,8 +104,26 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 {
 }
 
+const char* RugbyMen::GetStateName(State state) const
+{
+	switch (state)
+	{
+	case StartGame: return "StartGame";
+	case Attacking: return "Attacking";
+	case Defending: return "Defending";
+	case Passing: return "Passing";
+	case HasBall: return "HasBall";
+	default: return "Unknown";
+	}
+}
+
 void RugbyMen::OnUpdate()
 {
+	const sf::Vector2f& position = GetPosition();
+	const char* stateName = GetStateName((RugbyMen::State)mStateMachine.GetCurrentState());
+
+	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
+
 	mStateMachine.Update();
 
 	float xPos = GetPosition().x;
