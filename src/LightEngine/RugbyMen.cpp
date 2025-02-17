@@ -17,15 +17,15 @@ void RugbyMen::OnInitialize()
 		//-> Attacking
 		{
 			auto transition = pStartGame->CreateTransition(State::Attacking);
-
-			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+			
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>(false);
 		}
 
 		//-> Defending
 		{
 			auto transition = pStartGame->CreateTransition(State::Defending);
 
-			transition->AddCondition<RugbyMenCondition_GotBall>();
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
 		}
 	}
 

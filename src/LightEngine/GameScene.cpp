@@ -22,10 +22,10 @@ void GameScene::OnInitialize()
 	int yMinZone = 0;
 	int xMinGoal = xMinZone;
 	int yMinGoal = yMinZone;
-	int xMaxZone = width  ;
-	int yMaxZone = height / 2 ;
-	int xMaxGoal = width / 10 ;
-	int yMaxGoal = height ;
+	int xMaxZone = width;
+	int yMaxZone = height / 2;
+	int xMaxGoal = width / 10;
+	int yMaxGoal = height;
 
 	pEntitySelected = nullptr; 
 
@@ -42,6 +42,7 @@ void GameScene::OnInitialize()
 	{
 		mGoal[i] = { xMinGoal,yMinGoal,xMaxGoal,yMaxGoal };
 		xMinGoal += xMaxGoal * 9;
+		xMaxGoal = width;
 	}
 
 	for (int i = 0; i < RUGBYMEN_COUNT / 2; i++)

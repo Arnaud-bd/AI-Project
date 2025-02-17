@@ -12,15 +12,18 @@ void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 	{
 		pRugbyMen->SetDirection(0.f, 0.f, 0.f);
 	}
-
-	pRugbyMen->GoToPosition(pRugbyMen->pMyZone->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
+	else
+	{
+		pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
+	}
 }
-void RugbyMenAction_Defending::OnStart(RugbyMen* pRubgyMen)
+
+void RugbyMenAction_Defending::OnStart(RugbyMen* pRugbyMen)
 {
-	mPosBall = pRubgyMen->GetScene<GameScene>()->GetBall();
+	mPosBall = pRugbyMen->GetScene<GameScene>()->GetBall();
 }
 
 void RugbyMenAction_Defending::OnUpdate(RugbyMen* pRugbyMen)
 {
-	pRugbyMen->GoToDirection(mPosBall->GetPosition().x, mPosBall->GetPosition().y);
+	pRugbyMen->GoToDirection(mPosBall->GetPosition().x, mPosBall->GetPosition().y, pRugbyMen->mSpeed);
 }
