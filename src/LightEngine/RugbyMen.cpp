@@ -4,15 +4,12 @@
 #include "RugbymenAction.h"
 #include "RugbyMenCondition.h"
 
-#include "Debug.h"
-
-void RugbyMen::OnInitialize()
-{		
-	SetRigidBody(true);
-}							
+#include "Debug.h"						
 
 void RugbyMen::OnInitialize()
 {
+	SetRigidBody(true);
+
 	//StartGame
 	{
 		RugbyMenAction_StartGame* pStartGame = mStateMachine.CreateAction<RugbyMenAction_StartGame>(State::StartGame);
