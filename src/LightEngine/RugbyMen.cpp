@@ -118,3 +118,8 @@ void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
 	pMyZone = _zone;
 	pMyGoal = _goal;
 }
+
+bool RugbyMen::RugbyHasBall()
+{
+	return mStateMachine.GetCurrentState() == HasBall;
+}

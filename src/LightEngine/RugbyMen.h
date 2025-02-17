@@ -26,6 +26,7 @@ public:
 
 	void SetInTeam(bool id);
 	void SetZones(Zone* _zone, Zone* _goal);
+	bool RugbyHasBall();
 
 protected:
 

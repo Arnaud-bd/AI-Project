@@ -78,7 +78,9 @@ void GameScene::OnEvent(const sf::Event& event)
 	if ( sf::Keyboard::isKeyPressed (sf::Keyboard::A) )
 	{
 		SetDebugMod();
-	} 
+	}
+	if (DebugMod == false)
+		return;
 	if (event.type != sf::Event::EventType::MouseButtonPressed)
 		return;
 
@@ -140,4 +142,13 @@ bool GameScene::SetDebugMod()
 		return DebugMod = false;
 	else
 		return DebugMod = true;
+}
+
+RugbyMen* GameScene::GetPlayerWithBall()
+{
+	for (int i = 0; i < RUGBYMEN_COUNT; i++)
+	{
+		if (rugby[i]->RugbyHasBall())
+			return rugby[i];
+	}
 }

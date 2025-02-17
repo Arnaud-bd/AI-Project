@@ -8,7 +8,7 @@
 #define RUGBYMEN_COUNT 10
 
 class RugbyMen;
-
+class Ball;
 struct Zone
 {
 	int xMin;
@@ -32,7 +32,7 @@ public:
 
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
-
+	Ball* ball;
 	float mPositions[RUGBYMEN_COUNT][2] =
 	{
 		{70.f, 70.f},
@@ -61,11 +61,9 @@ private:
 		{&mZone[2], &mGoal[0]}
 	};
 
-public:
-	
 	RugbyMen* pEntitySelected;
-	
-	int mRedScore,mGreenScore;
+
+	int mRedScore, mGreenScore;
 	std::string mScore;
 	bool DebugMod;
 public:
@@ -76,5 +74,6 @@ public:
 	void OnUpdate() override;
 	void UpdateScore();
 	bool SetDebugMod();
+	RugbyMen* GetPlayerWithBall();
 };
 
