@@ -27,7 +27,6 @@ public:
 		GREEN,
 	};
 
-	RugbyMen* rugby[RUGBYMEN_COUNT];
 	Zone mZone[3];
 	Zone mGoal[2];
 

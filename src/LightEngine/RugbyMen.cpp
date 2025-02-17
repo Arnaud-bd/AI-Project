@@ -5,14 +5,6 @@
 #include "RugbyMenCondition.h"
 
 void RugbyMen::OnInitialize()
-{												 
-}							
-
-void RugbyMen::OnUpdate()
-{
-}
-
-RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 {
 	//Attacking
 	{
@@ -85,6 +77,10 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 	}
 
 	mStateMachine.SetState(State::Attacking);
+}							
+
+RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
+{
 }
 
 void RugbyMen::OnUpdate()
@@ -93,25 +89,20 @@ void RugbyMen::OnUpdate()
 
 	float xPos = GetPosition().x;
 	float yPos = GetPosition().y;
+	float radius = GetRadius();
+	if (GetPosition().x < pMyZone->xMin + radius)
+		xPos = pMyZone->xMin + radius;
 
-	if (GetPosition().x < pMyZone->xMin)
-		xPos = pMyZone->xMin;
+	if (GetPosition().x > pMyZone->xMax - radius)
+		xPos = pMyZone->xMax - radius;
 
-	if (GetPosition().y > pMyZone->xMax)
-		xPos = pMyZone->xMax;
+	if (GetPosition().y < pMyZone->yMin + radius)
+		yPos = pMyZone->yMin + radius;
 
-	if (GetPosition().y < pMyZone->yMin)
-		yPos = pMyZone->yMin;
-
-	if (GetPosition().y > pMyZone->yMax)
-		yPos = pMyZone->yMax;
+	if (GetPosition().y > pMyZone->yMax - radius)
+		yPos = pMyZone->yMax - radius;
 
 	SetPosition(xPos, yPos);
-}
-
-RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
-{
-
 }
 
 void RugbyMen::SetInTeam(bool id)
