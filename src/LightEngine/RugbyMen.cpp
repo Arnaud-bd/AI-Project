@@ -8,10 +8,6 @@ void RugbyMen::OnInitialize()
 {												 
 }							
 
-void RugbyMen::OnUpdate()
-{
-}
-
 RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 {
 	//Attacking
@@ -109,11 +105,6 @@ void RugbyMen::OnUpdate()
 	SetPosition(xPos, yPos);
 }
 
-RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
-{
-
-}
-
 void RugbyMen::SetInTeam(bool id)
 {
 	if (id == 0)
@@ -126,4 +117,9 @@ void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
 {
 	pMyZone = _zone;
 	pMyGoal = _goal;
+}
+
+bool RugbyMen::RugbyHasBall()
+{
+	return mStateMachine.GetCurrentState() == HasBall;
 }
