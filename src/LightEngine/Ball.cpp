@@ -1,4 +1,9 @@
 #include "Ball.h"
+#include "GameScene.h"
+void Ball::OnInitialize()
+{
+	mOwner = GetScene<GameScene>()->GetRugbyMen()[3];
+}
 
 void Ball::OnUpdate()
 {

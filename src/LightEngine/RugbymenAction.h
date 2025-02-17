@@ -12,7 +12,7 @@ public:
 
 class RugbyMenAction_Defending : public Action<RugbyMen>
 {
-
+	sf::Vector2f mPosBall;
 public:
 	void OnStart(RugbyMen* pPlant) override {}
 	void OnUpdate(RugbyMen* pPlant) override {}

@@ -2,11 +2,14 @@
 
 #include "RugbyMen.h"
 
+#include "Ball.h"
+
 #include "Debug.h"
 
 #define NUMBER_OF_AREA 3 
+
 #define NUMBER_OF_GOAL 2
-#define RUGBYMEN_COUNT 10
+
 
 void GameScene::OnInitialize()
 {
@@ -22,13 +25,15 @@ void GameScene::OnInitialize()
 	int xMaxGoal = width / 10 ;
 	int yMaxGoal = height ;
 
-	RugbyMen* rugby[RUGBYMEN_COUNT];
+	pEntitySelected = nullptr; 
+
 	int rugbyMenRadius = 40.f;
 
 	for (int  i = 0; i < NUMBER_OF_AREA; i++)
 	{
 		mZone[i] = { xMinZone,yMinZone,xMaxZone,yMaxZone };
 		yMinZone += height / 4;
+		yMaxZone += height / 4;
 	}
 
 	for (int i = 0; i < NUMBER_OF_GOAL; i++)
@@ -37,7 +42,7 @@ void GameScene::OnInitialize()
 		xMinGoal += xMaxGoal * 9;
 	}
 
-	rugby[0] = CreateEntity<RugbyMen>(rugbyMenRadius, sf::Color::Green);
+	rugby[0] = CreateEntity<RugbyMen>(rugbyMenRadius, sf::Color::Green);		  
 	rugby[0]->SetPosition(70.f, 70.f);
 	rugby[0]->SetInTeam(Tag::GREEN);
 
@@ -77,30 +82,90 @@ void GameScene::OnInitialize()
 	rugby[9]->SetPosition(width - 70.f, height - 70.f);
 	rugby[9]->SetInTeam(Tag::RED);
 
+	Ball* ball = CreateEntity<Ball>(10, sf::Color(255, 239, 50, 250));
 	//for (int i = 0; i < RUGBYMEN_COUNT; i++) //Changer le spawn des RugbyMen
 	//{
 	//	rubgy[i] = CreateEntity<RugbyMen>(50.f, sf::Color::Red);		  
 	//	rubgy[i]->SetInTeam(Tag::RED);
 	//}
-
+	DebugMod = false;
 }
+RugbyMen** GameScene::GetRugbyMen()
+{
+	return rugby;
+}
+void GameScene::TrySetSelectedEntity(RugbyMen* pEntity, int x, int y)
+{
+	if (pEntity->IsInside(x, y) == false)
+		return;
 
+	pEntitySelected = pEntity;
+}
 void GameScene::OnEvent(const sf::Event& event)
 {
+	if ( sf::Keyboard::isKeyPressed (sf::Keyboard::A) )
+	{
+		SetDebugMod();
+	} 
+	if (event.type != sf::Event::EventType::MouseButtonPressed)
+		return;
+
+	if (event.mouseButton.button == sf::Mouse::Button::Right)
+	{
+		for (int i = 0; i < 10; i++)
+		{
+			TrySetSelectedEntity(rugby[i], event.mouseButton.x, event.mouseButton.y);
+		}
+		
+	}
+
+	if (event.mouseButton.button == sf::Mouse::Button::Left)
+	{
+		if (pEntitySelected != nullptr)
+		{
+			pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);
+		}
+	}
+	
 }
 
 void GameScene::OnUpdate()
 {
-	sf::Color color(100, 10, 10,255);
-	for (int i = 0; i < NUMBER_OF_AREA; i++)
+	if (pEntitySelected != nullptr)
 	{
-		const Zone& aabb = mZone[i];
-		Debug::DrawRectangle(aabb.xMin, aabb.yMin, aabb.xMax , aabb.yMax , color);
-		color = sf::Color(100 , 10 + (i * 50), 10,255);
+		sf::Vector2f position = pEntitySelected->GetPosition();
+	}
+	sf::Color color(100, 10, 10, 255);
+	if (DebugMod)
+	{
+		for (int i = 0; i < NUMBER_OF_AREA; i++)
+		{
+			const Zone& aabb = mZone[i];
+			Debug::DrawRectangle(aabb.xMin, aabb.yMin, aabb.xMax - aabb.xMin, aabb.yMax - aabb.yMin, color);
+			color = sf::Color(100, 10 + (i * 50), 10, 255);
+		}
 	}
 	for (int i = 0; i < NUMBER_OF_GOAL; i++)
 	{
 		const Zone& bbaa = mGoal[i];
-		Debug::DrawRectangle(bbaa.xMin, bbaa.yMin, bbaa.xMax, bbaa.yMax, sf::Color::White);		 
+		Debug::DrawRectangle(bbaa.xMin, bbaa.yMin, bbaa.xMax, bbaa.yMax, sf::Color::White);
 	}
+	UpdateScore();
+	Debug::DrawText(10, 10, mScore, sf::Color::White);
+
+}
+
+void GameScene::UpdateScore()
+{
+	//Todo verifie si quelqu'un a marqué
+	// incremenete score
+	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mGreenScore);
+}
+
+bool GameScene::SetDebugMod()
+{
+	if (DebugMod == true)
+		return DebugMod = false;
+	else
+		return DebugMod = true;
 }
