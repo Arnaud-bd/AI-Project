@@ -6,14 +6,6 @@
 
 void RugbyMen::OnInitialize()
 {
-}
-
-void RugbyMen::OnUpdate()
-{
-}
-
-RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
-{
 	//Attacking
 	{
 		RugbyMenAction_Attacking* pAttacking = mStateMachine.CreateAction<RugbyMenAction_Attacking>(State::Attacking);
@@ -22,7 +14,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 		{
 			auto transition = pAttacking->CreateTransition(State::Defending);
 
-			 transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
 		}
 
 		//-> HasBall
@@ -35,7 +27,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 
 	//Defending
 	{
-		RugbyMenAction_Defending* pDefending= mStateMachine.CreateAction<RugbyMenAction_Defending>(State::Defending);
+		RugbyMenAction_Defending* pDefending = mStateMachine.CreateAction<RugbyMenAction_Defending>(State::Defending);
 
 		//-> Attacking
 		{
@@ -54,7 +46,7 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 
 	//Passing
 	{
-		RugbyMenAction_Passing* pPassing= mStateMachine.CreateAction<RugbyMenAction_Passing>(State::Passing);
+		RugbyMenAction_Passing* pPassing = mStateMachine.CreateAction<RugbyMenAction_Passing>(State::Passing);
 
 		//-> Attacking
 		{
@@ -83,6 +75,35 @@ RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
 			transition->AddCondition<RugbyMenCondition_AlliesNear>();
 		}
 	}
+
+	mStateMachine.SetState(State::Attacking);
+}
+
+void RugbyMen::OnUpdate()
+{
+	mStateMachine.Update();
+
+	float xPos = GetPosition().x;
+	float yPos = GetPosition().y;
+
+	if (GetPosition().x < pMyZone->xMin)
+		xPos = pMyZone->xMin;
+
+	if (GetPosition().y > pMyZone->xMax)
+		xPos = pMyZone->xMax;
+
+	if (GetPosition().y < pMyZone->yMin)
+		yPos = pMyZone->yMin;
+
+	if (GetPosition().y > pMyZone->yMax)
+		yPos = pMyZone->yMax;
+
+	SetPosition(xPos, yPos);
+}
+
+RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
+{
+
 }
 
 void RugbyMen::SetInTeam(bool id)
@@ -91,4 +112,10 @@ void RugbyMen::SetInTeam(bool id)
 		SetTag(GameScene::Tag::RED);
 	else
 		SetTag(GameScene::Tag::GREEN);
+}
+
+void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
+{
+	pMyZone = _zone;
+	pMyGoal = _goal;
 }
