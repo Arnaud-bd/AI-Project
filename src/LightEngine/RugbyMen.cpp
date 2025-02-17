@@ -5,7 +5,8 @@
 #include "RugbyMenCondition.h"
 
 void RugbyMen::OnInitialize()
-{												 
+{		
+	SetRigidBody(true);
 }							
 
 RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
@@ -108,7 +109,7 @@ void RugbyMen::OnUpdate()
 void RugbyMen::SetInTeam(bool id)
 {
 	if (id == 0)
-		SetTag(GameScene::Tag::RED);		
+		SetTag(GameScene::Tag::RED);			  
 	else
 		SetTag(GameScene::Tag::GREEN);
 }

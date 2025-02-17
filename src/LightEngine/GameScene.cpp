@@ -49,8 +49,8 @@ void GameScene::OnInitialize()
 		rugby[i] = CreateEntity<RugbyMen>(rugbyMenRadius, sf::Color::Green);
 		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]);
 		rugby[i]->SetInTeam(Tag::GREEN);
-		rugby[i]->SetRigidBody(true);
 		rugby[i]->SetZones(mZonesIndex[i][0], mZonesIndex[i][1]);
+		RugbyMensGreen.push_back(rugby[i]);
 	}
 
 	for (int i = 5; i < RUGBYMEN_COUNT; i++)
@@ -58,9 +58,10 @@ void GameScene::OnInitialize()
 		rugby[i] = CreateEntity<RugbyMen>(rugbyMenRadius, sf::Color::Red);
 		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]);
 		rugby[i]->SetInTeam(Tag::RED);
-		rugby[i]->SetRigidBody(true);
 		rugby[i]->SetZones(mZonesIndex[i][0], mZonesIndex[i][1]);
+		RugbyMensRed.push_back(rugby[i]);  
 	}
+	mBall = CreateEntity<Ball>(10.f, sf::Color(255, 10, 180, 100));
 }
 RugbyMen** GameScene::GetRugbyMen()
 {
@@ -144,6 +145,11 @@ bool GameScene::SetDebugMod()
 		return DebugMod = true;
 }
 
+Ball* GameScene::GetBall()
+{
+	return mBall;
+}
+
 RugbyMen* GameScene::GetPlayerWithBall()
 {
 	for (int i = 0; i < RUGBYMEN_COUNT; i++)
@@ -152,3 +158,21 @@ RugbyMen* GameScene::GetPlayerWithBall()
 			return rugby[i];
 	}
 }
+
+std::vector<RugbyMen*>& GameScene::GetAllies(RugbyMen* pRugbyMen)
+{
+	if (pRugbyMen->IsTag(Tag::GREEN))
+		return RugbyMensGreen;
+	else if (pRugbyMen->IsTag(Tag::RED))
+		return RugbyMensRed;
+}
+
+std::vector<RugbyMen*>& GameScene::GetEnnemies(RugbyMen* pRugbyMen)
+{
+	if (pRugbyMen->IsTag(Tag::GREEN))
+		return 	RugbyMensRed;
+	else if (pRugbyMen->IsTag(Tag::RED))
+		return 	RugbyMensGreen;
+}
+
+

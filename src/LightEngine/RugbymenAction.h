@@ -1,7 +1,7 @@
 #pragma once
 #include "Action.h"
 #include "RugbyMen.h"
-
+#include "Ball.h"
 class RugbyMenAction_Attacking : public Action<RugbyMen>
 {
 	RugbyMen* mAllyWithball;
@@ -14,10 +14,10 @@ public:
 
 class RugbyMenAction_Defending : public Action<RugbyMen>
 {
-	RugbyMen* mPosBall;
+	Ball* mPosBall;
 public:
 	void OnStart(RugbyMen* pRugbyMen) override;
-	void OnUpdate(RugbyMen* pRugbyMen) override {}
+	void OnUpdate(RugbyMen* pRugbyMen) override;
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 };
 

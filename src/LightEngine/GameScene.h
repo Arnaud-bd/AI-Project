@@ -32,7 +32,7 @@ public:
 
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
-	Ball* ball;
+	Ball* mBall;
 	float mPositions[RUGBYMEN_COUNT][2] =
 	{
 		{70.f, 70.f},
@@ -61,8 +61,9 @@ private:
 		{&mZone[2], &mGoal[0]}
 	};
 
-	RugbyMen* pEntitySelected;
-
+	RugbyMen* pEntitySelected;	   
+	std::vector<RugbyMen*> RugbyMensRed;	  
+	std::vector<RugbyMen*> RugbyMensGreen;
 	int mRedScore, mGreenScore;
 	std::string mScore;
 	bool DebugMod;
@@ -74,6 +75,9 @@ public:
 	void OnUpdate() override;
 	void UpdateScore();
 	bool SetDebugMod();
+	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
+	std::vector<RugbyMen*>& GetAllies(RugbyMen* pRugbyMen);
+	std::vector<RugbyMen*>& GetEnnemies(RugbyMen* pRugbyMen);	  
 };
 
