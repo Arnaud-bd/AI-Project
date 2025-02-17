@@ -1,22 +1,19 @@
 #include "RugbymenAction.h"
 #include "GameScene.h"
- void RugbyMenAction_Defending::OnStart(RugbyMen* pRugbyMen)
- { 
-	 RugbyMen** rugby = pRugbyMen->GetScene<GameScene>()->GetRugbyMen();
-	 for (int i = 0; i < RUGBYMEN_COUNT; i++)
-	 {
-	 }
-
- }
 
 void RugbyMenAction_Attacking::OnStart(RugbyMen* pRugbyMen)
 {
-	pRugbyMen->SetDirection(1.f, 0.f, 100.f);
+	mAllyWithball = pRugbyMen->GetScene<GameScene>()->GetPlayerWithBall();
 }
 
 void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 {
+	if (pRugbyMen->GetPosition().x > mAllyWithball->GetPosition().x)
+	{
+		pRugbyMen->SetDirection(0.f, 0.f, 0.f);
+	}
 
+	pRugbyMen->GoToPosition(pRugbyMen->pMyZone->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
 }
 void RugbyMenAction_Defending::OnStart(RugbyMen* pRubgyMen)
 {

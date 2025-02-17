@@ -10,9 +10,11 @@ class RugbyMen :public Entity
 	StateMachine<RugbyMen> mStateMachine;
 	Zone* pMyZone;
 	Zone* pMyGoal;
+	float mSpeed = 100.f;
 
 	enum State
 	{
+		StartGame,
 		Attacking,
 		Defending,
 		Passing,
@@ -25,6 +27,7 @@ public:
 	RugbyMen();
 
 	void SetInTeam(bool id);
+	void ReceiveBall();
 	void SetZones(Zone* _zone, Zone* _goal);
 	bool RugbyHasBall();
 

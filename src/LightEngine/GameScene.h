@@ -32,7 +32,8 @@ public:
 
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
-	Ball* ball;
+	Ball* mBall;
+
 	float mPositions[RUGBYMEN_COUNT][2] =
 	{
 		{70.f, 70.f},
@@ -65,7 +66,8 @@ private:
 
 	int mRedScore, mGreenScore;
 	std::string mScore;
-	bool DebugMod;
+	bool DebugMod = true;
+
 public:
 	RugbyMen** GetRugbyMen();
 	void TrySetSelectedEntity(RugbyMen* pEntity, int x, int y); 

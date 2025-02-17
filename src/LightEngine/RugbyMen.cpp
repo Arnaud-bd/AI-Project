@@ -6,6 +6,25 @@
 
 void RugbyMen::OnInitialize()
 {
+	//StartGame
+	{
+		RugbyMenAction_StartGame* pStartGame = mStateMachine.CreateAction<RugbyMenAction_StartGame>(State::StartGame);
+
+		//-> Attacking
+		{
+			auto transition = pStartGame->CreateTransition(State::Attacking);
+
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+		}
+
+		//-> Defending
+		{
+			auto transition = pStartGame->CreateTransition(State::Defending);
+
+			transition->AddCondition<RugbyMenCondition_GotBall>();
+		}
+	}
+
 	//Attacking
 	{
 		RugbyMenAction_Attacking* pAttacking = mStateMachine.CreateAction<RugbyMenAction_Attacking>(State::Attacking);
@@ -76,7 +95,7 @@ void RugbyMen::OnInitialize()
 		}
 	}
 
-	mStateMachine.SetState(State::Attacking);
+	mStateMachine.SetState(State::StartGame);
 }							
 
 RugbyMen::RugbyMen() : mStateMachine(this, State::Count)
@@ -111,6 +130,11 @@ void RugbyMen::SetInTeam(bool id)
 		SetTag(GameScene::Tag::RED);		
 	else
 		SetTag(GameScene::Tag::GREEN);
+}
+
+void RugbyMen::ReceiveBall()
+{
+	mStateMachine.SetState(State::HasBall);
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)

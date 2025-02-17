@@ -3,6 +3,7 @@
 void Ball::OnInitialize()
 {
 	mOwner = GetScene<GameScene>()->GetRugbyMen()[3];
+	mOwner->ReceiveBall();
 }
 
 void Ball::OnUpdate()

@@ -61,6 +61,8 @@ void GameScene::OnInitialize()
 		rugby[i]->SetRigidBody(true);
 		rugby[i]->SetZones(mZonesIndex[i][0], mZonesIndex[i][1]);
 	}
+
+	mBall = CreateEntity<Ball>(10.f, sf::Color::Magenta);
 }
 RugbyMen** GameScene::GetRugbyMen()
 {

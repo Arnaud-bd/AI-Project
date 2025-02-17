@@ -2,6 +2,15 @@
 #include "Action.h"
 #include "RugbyMen.h"
 
+class RugbyMenAction_StartGame: public Action<RugbyMen>
+{
+
+public:
+	void OnStart(RugbyMen* pRugbyMen) override {}
+	void OnUpdate(RugbyMen* pRugbyMen) override {}
+	void OnEnd(RugbyMen* pRugbyMen) override {}
+};
+
 class RugbyMenAction_Attacking : public Action<RugbyMen>
 {
 	RugbyMen* mAllyWithball;
