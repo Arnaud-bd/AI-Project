@@ -17,6 +17,10 @@ void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 }
 void RugbyMenAction_Defending::OnStart(RugbyMen* pRubgyMen)
 {
-	/*  = pRubgyMen->GetScene<GameScene>()->GetPlayerWithBall();
-	mPosBall = rgb->GetPosition();*/
+	mPosBall = pRubgyMen->GetScene<GameScene>()->GetBall();
+}
+
+void RugbyMenAction_Defending::OnUpdate(RugbyMen* pRugbyMen)
+{
+	pRugbyMen->GoToDirection(mPosBall->GetPosition().x, mPosBall->GetPosition().y);
 }

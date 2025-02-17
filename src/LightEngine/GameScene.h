@@ -62,8 +62,9 @@ private:
 		{&mZone[2], &mGoal[0]}
 	};
 
-	RugbyMen* pEntitySelected;
-
+	RugbyMen* pEntitySelected;	   
+	std::vector<RugbyMen*> RugbyMensRed;	  
+	std::vector<RugbyMen*> RugbyMensGreen;
 	int mRedScore, mGreenScore;
 	std::string mScore;
 	bool DebugMod = true;
@@ -76,6 +77,9 @@ public:
 	void OnUpdate() override;
 	void UpdateScore();
 	bool SetDebugMod();
+	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
+	std::vector<RugbyMen*>& GetAllies(RugbyMen* pRugbyMen);
+	std::vector<RugbyMen*>& GetEnnemies(RugbyMen* pRugbyMen);	  
 };
 

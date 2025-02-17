@@ -7,6 +7,11 @@
 #include "Debug.h"
 
 void RugbyMen::OnInitialize()
+{		
+	SetRigidBody(true);
+}							
+
+void RugbyMen::OnInitialize()
 {
 	//StartGame
 	{
@@ -147,7 +152,7 @@ void RugbyMen::OnUpdate()
 void RugbyMen::SetInTeam(bool id)
 {
 	if (id == 0)
-		SetTag(GameScene::Tag::RED);		
+		SetTag(GameScene::Tag::RED);			  
 	else
 		SetTag(GameScene::Tag::GREEN);
 }
