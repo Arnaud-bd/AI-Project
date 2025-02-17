@@ -1,11 +1,15 @@
 #pragma once
 #include "Entity.h"
 #include "StateMachine.h"
+
+struct Zone;
 enum Tag;
 
 class RugbyMen :public Entity
 {
 	StateMachine<RugbyMen> mStateMachine;
+	Zone* pMyZone;
+	Zone* pMyGoal;
 
 	enum State
 	{
@@ -21,6 +25,7 @@ public:
 	RugbyMen();
 
 	void SetInTeam(bool id);
+	void SetZones(Zone* _zone, Zone* _goal);
 
 protected:
 

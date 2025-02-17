@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Scene.h"
+#include "RugbyMen.h"
+
+#define RUGBYMEN_COUNT 10
 
 #define RUGBYMEN_COUNT 10
 
@@ -14,7 +17,7 @@ struct Zone
 	int yMax;
 };
 
-class GameScene	  : public Scene
+class GameScene : public Scene
 {
 	
 public:
@@ -24,11 +27,42 @@ public:
 		GREEN,
 	};
 
+	RugbyMen* rugby[RUGBYMEN_COUNT];
 	Zone mZone[3];
 	Zone mGoal[2];
+
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
 
+	float mPositions[RUGBYMEN_COUNT][2] =
+	{
+		{70.f, 70.f},
+		{250.f, 120.f},
+		{350.f, 360.f},
+		{250.f, 600.f},
+		{70.f, 650.f},
+		{1210.f, 70.f},
+		{1030.f, 120.f},
+		{930.f, 360.f},
+		{1030.f, 600.f},
+		{1210.f, 650.f }
+	};
+
+	Zone* mZonesIndex[RUGBYMEN_COUNT][2] =
+	{
+		{&mZone[0], &mGoal[1]},
+		{&mZone[0], &mGoal[1]},
+		{&mZone[1], &mGoal[1]},
+		{&mZone[2], &mGoal[1]},
+		{&mZone[2], &mGoal[1]},
+		{&mZone[0], &mGoal[0]},
+		{&mZone[0], &mGoal[0]},
+		{&mZone[1], &mGoal[0]},
+		{&mZone[2], &mGoal[0]},
+		{&mZone[2], &mGoal[0]}
+	};
+
+public:
 	
 	RugbyMen* pEntitySelected;
 	
