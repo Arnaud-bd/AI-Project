@@ -2,7 +2,7 @@
 #include "GameScene.h"
 void Ball::OnInitialize()
 {
-	mOwner = GetScene<GameScene>()->GetRugbyMen()[3];
+	mOwner = GetScene<GameScene>()->GetRugbyMen()[8];
 	mOwner->ReceiveBall(); 
 }
 

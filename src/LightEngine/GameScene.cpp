@@ -58,10 +58,10 @@ void GameScene::OnInitialize()
 		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]);
 		rugby[i]->SetInTeam(Tag::RED);
 		rugby[i]->SetZones(mZonesIndex[i][0], mZonesIndex[i][1]);
-		RugbyMensRed.push_back(rugby[i]);  
-	}
+		RugbyMensRed.push_back(rugby[i]);  						 
+	}															 
 
-	mBall = CreateEntity<Ball>(10.f, sf::Color(255, 10, 180, 100));
+	mBall = CreateEntity<Ball>(10.f, sf::Color::Black);
 }
 
 RugbyMen** GameScene::GetRugbyMen()

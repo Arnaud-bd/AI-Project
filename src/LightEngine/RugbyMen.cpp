@@ -6,18 +6,7 @@
 
 #include "Debug.h"						
 
-void RugbyMen::OnCollision(Entity* collidedWith)
-{
-	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
-	GameScene* scene = GetScene<GameScene>();
-	if (collidedWith->IsTag(this->mTag))
-		return;
-	if (rgb == scene->GetPlayerWithBall())
-	{
-		scene->GetBall()->ChangeOwner(this);		 
-	}
 
-}
 
 void RugbyMen::OnInitialize()
 {
@@ -135,7 +124,12 @@ const char* RugbyMen::GetStateName(State state) const
 void RugbyMen::LoseBall()
 {
 	mGotBall = false;
-}				   
+}
+
+bool RugbyMen::GetInvicibility()
+{
+	return mInvincible;
+}
 
 void RugbyMen::OnUpdate()
 {
@@ -172,9 +166,15 @@ void RugbyMen::SetInTeam(bool id)
 		SetTag(GameScene::Tag::GREEN);
 }
 
+void RugbyMen::LoseInvicibility()
+{
+	mInvincible = false;
+}
+
 void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
+	mInvincible = true;
 
 }
 
@@ -187,4 +187,21 @@ void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
 bool RugbyMen::RugbyHasBall()
 {
 	return mGotBall;
+}
+void RugbyMen::OnCollision(Entity* collidedWith)
+{
+	if (collidedWith->IsTag(this->mTag))
+		return;
+	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
+	if (rgb == NULL)
+		return;
+	if (rgb->GetInvicibility())
+		return;																				  
+
+	GameScene* scene = GetScene<GameScene>();
+	if (rgb == scene->GetPlayerWithBall())
+	{
+		scene->GetBall()->ChangeOwner(this);
+	}
+
 }

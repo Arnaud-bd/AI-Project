@@ -10,7 +10,7 @@ bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
     for (int i = 0; i < rgb.size(); i++)
     {
         sf::Vector2f pos = rgb[i]->GetPosition();
-        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
+        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 5)
         {
             return true;
         }
@@ -26,7 +26,7 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
     for (int i = 0; i < rgb.size(); i++)
     {
         sf::Vector2f pos = rgb[i]->GetPosition();
-        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
+        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 5)
         {
             return true;
         }

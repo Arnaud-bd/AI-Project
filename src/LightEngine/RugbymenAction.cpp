@@ -35,10 +35,16 @@ void RugbyMenAction_Passing::OnStart(RugbyMen* pRugbyMen)
 {
 	std::cout << "Passing" << std::endl;
 	pRugbyMen->LoseBall();
-	pRugbyMen
 }
 
 void RugbyMenAction_HasBall::OnStart(RugbyMen* pRugbyMen)
 {
 	std::cout << "HasBall" << std::endl;
+	mBoostProcess = 0.f;
+}
+void RugbyMenAction_HasBall::OnUpdate(RugbyMen* pRugbyMen)
+{		
+	mBoostProcess += pRugbyMen->GetDeltaTime();
+	if (mBoostProcess >= mBoostTimer)
+		pRugbyMen->LoseInvicibility();
 }

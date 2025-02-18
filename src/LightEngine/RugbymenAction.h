@@ -45,11 +45,12 @@ public:
 
 class RugbyMenAction_HasBall : public Action<RugbyMen>
 {
-	float mBoostTimer = 0.0f;
+	float mBoostTimer = 3.f;
+	float mBoostProcess = 0.f;
 
 public:
 	void OnStart(RugbyMen* pRugbyMen) override;
-	void OnUpdate(RugbyMen* pRugbyMen) override {}
+	void OnUpdate(RugbyMen* pRugbyMen) override;
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
 	friend RugbyMen;

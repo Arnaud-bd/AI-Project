@@ -5,7 +5,7 @@
 
 #define RUGBYMEN_COUNT 10
 
-#define RUGBYMEN_COUNT 10
+
 
 class RugbyMen;
 class Ball;

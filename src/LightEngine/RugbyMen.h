@@ -12,7 +12,8 @@ class RugbyMen :public Entity
 	Zone* pMyGoal;
 	float mSpeed = 100.f;
 	bool mGotBall = false;
-
+	bool mInvincible = false;
+		  
 	enum State
 	{
 		StartGame,
@@ -28,11 +29,13 @@ public:
 	RugbyMen();
 
 	void SetInTeam(bool id);
+	void LoseInvicibility();
 	void ReceiveBall();
 	void SetZones(Zone* _zone, Zone* _goal);
 	bool RugbyHasBall();
 	const char* GetStateName(State state) const;
 	void LoseBall();
+	bool GetInvicibility();
 protected:
 	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;
