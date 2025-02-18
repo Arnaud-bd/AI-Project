@@ -21,7 +21,7 @@ void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 	}
 	else
 	{
-		pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
+		pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
 	}
 }
 
@@ -52,5 +52,5 @@ void RugbyMenAction_HasBall::OnUpdate(RugbyMen* pRugbyMen)
 	mBoostProcess += pRugbyMen->GetDeltaTime();
 	if (mBoostProcess >= mBoostTimer)
 		pRugbyMen->LoseInvicibility();
-	pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);	  
+	pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);	  
 }
