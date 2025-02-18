@@ -126,6 +126,22 @@ void RugbyMen::LoseBall()
 	mGotBall = false;
 }
 
+void RugbyMen::CheckGoal()
+{
+	if (RugbyHasBall() == false)
+		return;
+	sf::Vector2f pos = GetPosition();
+	if (pos.x > pMyGoal->xMin && pos.x < pMyGoal->xMin)
+	{
+		GameScene* scene = GetScene<GameScene>();
+	}
+}
+
+void RugbyMen::SetBaseSate()
+{
+	mStateMachine.SetState(StartGame);
+}
+
 bool RugbyMen::GetInvicibility()
 {
 	return mInvincible;
@@ -133,8 +149,11 @@ bool RugbyMen::GetInvicibility()
 
 void RugbyMen::OnUpdate()
 {
+	
 	const sf::Vector2f& position = GetPosition();
 	const char* stateName = GetStateName((RugbyMen::State)mStateMachine.GetCurrentState());
+
+	
 
 	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
 

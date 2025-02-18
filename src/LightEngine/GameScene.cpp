@@ -79,7 +79,7 @@ void GameScene::OnEvent(const sf::Event& event)
 {
 	if ( sf::Keyboard::isKeyPressed (sf::Keyboard::A) )
 	{
-		SetDebugMod();
+		
 	}
 	if (DebugMod == false)
 		return;
@@ -137,6 +137,23 @@ void GameScene::UpdateScore()
 	// incremenete score
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mGreenScore);
 }
+
+void GameScene::ResetScene(RugbyMen* pRugbyMen )
+{
+	for (int i = 0; i < RUGBYMEN_COUNT / 2; i++)
+	{
+		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]);
+		rugby[i]->SetBaseSate();
+	}
+	for (int i = 5; i < RUGBYMEN_COUNT; i++)
+	{
+		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]); 
+		rugby[i]->SetBaseSate(); 
+	}
+	int i = rand() % 6;
+	mBall->ChangeOwner(GetEnnemies(pRugbyMen)[i]);
+}
+
 
 bool GameScene::SetDebugMod()
 {

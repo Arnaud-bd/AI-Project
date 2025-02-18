@@ -35,6 +35,8 @@ public:
 	bool RugbyHasBall();
 	const char* GetStateName(State state) const;
 	void LoseBall();
+	void CheckGoal(); 
+	void SetBaseSate();
 	bool GetInvicibility();
 protected:
 	void OnCollision(Entity* collidedWith) override;
