@@ -128,12 +128,11 @@ void RugbyMen::LoseBall()
 
 void RugbyMen::CheckGoal()
 {
-	if (RugbyHasBall() == false)
-		return;
 	sf::Vector2f pos = GetPosition();
-	if (pos.x > pMyGoal->xMin && pos.x < pMyGoal->xMin)
+	if (pos.x > pMyGoal->xMin && pos.x < pMyGoal->xMax)
 	{
 		GameScene* scene = GetScene<GameScene>();
+		scene->ResetScene(this);
 	}
 }
 
@@ -153,7 +152,8 @@ void RugbyMen::OnUpdate()
 	const sf::Vector2f& position = GetPosition();
 	const char* stateName = GetStateName((RugbyMen::State)mStateMachine.GetCurrentState());
 
-	
+	if (mGotBall)
+		CheckGoal();
 
 	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
 
