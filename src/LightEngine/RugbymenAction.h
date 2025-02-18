@@ -36,7 +36,7 @@ class RugbyMenAction_Passing : public Action<RugbyMen>
 {
 
 public:
-	void OnStart(RugbyMen* pRugbyMen) override {}
+	void OnStart(RugbyMen* pRugbyMen) override;
 	void OnUpdate(RugbyMen* pRugbyMen) override {}
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
@@ -48,7 +48,7 @@ class RugbyMenAction_HasBall : public Action<RugbyMen>
 	float mBoostTimer = 0.0f;
 
 public:
-	void OnStart(RugbyMen* pRugbyMen) override {}
+	void OnStart(RugbyMen* pRugbyMen) override;
 	void OnUpdate(RugbyMen* pRugbyMen) override {}
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
