@@ -6,6 +6,16 @@
 
 #include "Debug.h"						
 
+void RugbyMen::OnCollision(Entity* collidedWith)
+{
+	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
+	if (collidedWith->IsTag(this->mTag))
+		return;
+	if (rgb == GetScene<GameScene>()->GetPlayerWithBall())
+		this->ReceiveBall();
+
+}
+
 void RugbyMen::OnInitialize()
 {
 	SetRigidBody(true);

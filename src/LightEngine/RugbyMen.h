@@ -33,7 +33,7 @@ public:
 	const char* GetStateName(State state) const;
 
 protected:
-
+	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;
 	void OnUpdate() override;
 
