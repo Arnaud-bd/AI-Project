@@ -5,12 +5,14 @@
 class Ball : public Entity
 {
 	RugbyMen* mOwner;
+	RugbyMen* mLastOwner;
 
 private:
 	void OnInitialize() override;
-
+	void OnCollision(Entity* collidedWith) override;
 	void OnUpdate() override;
  public:
 	 void ChangeOwner(RugbyMen* newOwner);
+	 void Pass(RugbyMen* target);
 };
 

@@ -34,8 +34,7 @@ void RugbyMenAction_Defending::OnUpdate(RugbyMen* pRugbyMen)
 void RugbyMenAction_Passing::OnStart(RugbyMen* pRugbyMen)
 {
 	std::cout << "Passing" << std::endl;
-	pRugbyMen->LoseBall();
-	pRugbyMen
+	pRugbyMen->Pass();
 }
 
 void RugbyMenAction_HasBall::OnStart(RugbyMen* pRugbyMen)

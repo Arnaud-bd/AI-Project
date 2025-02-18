@@ -9,6 +9,9 @@ bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
     sf::Vector2f ownerPos = owner->GetPosition();
     for (int i = 0; i < rgb.size(); i++)
     {
+        if (owner == rgb[i])
+            continue;
+
         sf::Vector2f pos = rgb[i]->GetPosition();
         if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
         {
@@ -23,14 +26,31 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
     //Détecter si des Alliés sont assez proches pour une passe
     std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
     sf::Vector2f ownerPos = owner->GetPosition();
+    float closestDistance = 100000.f;
+    float tmpDistance;
+    RugbyMen* closestMate = nullptr;
+
     for (int i = 0; i < rgb.size(); i++)
     {
+        if (owner == rgb[i])
+            continue;
+
         sf::Vector2f pos = rgb[i]->GetPosition();
-        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
+        tmpDistance = Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y);
+
+        if (tmpDistance < closestDistance)
         {
-            return true;
+            closestDistance = tmpDistance;
+            closestMate = rgb[i];
         }
     }
+
+    if (closestDistance < 300.f)
+    {
+        owner->SetClosestMate(closestMate);
+        return true;
+    }
+
     return false;
 }
 

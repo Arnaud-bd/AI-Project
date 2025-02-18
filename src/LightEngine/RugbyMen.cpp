@@ -135,7 +135,23 @@ const char* RugbyMen::GetStateName(State state) const
 void RugbyMen::LoseBall()
 {
 	mGotBall = false;
-}				   
+}
+
+void RugbyMen::Pass()
+{
+	if (!mGotBall)
+		return;
+
+	Ball* ball = GetScene<GameScene>()->GetBall();
+	ball->Pass(mClosestmate);
+	LoseBall();
+
+}
+
+void RugbyMen::SetClosestMate(RugbyMen* mate)
+{
+	mClosestmate = mate;
+}
 
 void RugbyMen::OnUpdate()
 {

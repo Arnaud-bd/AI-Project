@@ -8,6 +8,7 @@ enum Tag;
 class RugbyMen :public Entity
 {
 	StateMachine<RugbyMen> mStateMachine;
+	RugbyMen* mClosestmate;
 	Zone* pMyZone;
 	Zone* pMyGoal;
 	float mSpeed = 100.f;
@@ -33,6 +34,9 @@ public:
 	bool RugbyHasBall();
 	const char* GetStateName(State state) const;
 	void LoseBall();
+	void Pass();
+	void SetClosestMate(RugbyMen* mate);
+
 protected:
 	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;
