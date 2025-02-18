@@ -32,7 +32,7 @@ public:
 	void SetZones(Zone* _zone, Zone* _goal);
 	bool RugbyHasBall();
 	const char* GetStateName(State state) const;
-
+	void LoseBall();
 protected:
 	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;

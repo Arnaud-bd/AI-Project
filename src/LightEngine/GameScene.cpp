@@ -4,8 +4,6 @@
 
 #include "Ball.h"
 
-
-
 #include "Debug.h"
 
 #define NUMBER_OF_AREA 3 
@@ -65,6 +63,7 @@ void GameScene::OnInitialize()
 
 	mBall = CreateEntity<Ball>(10.f, sf::Color(255, 10, 180, 100));
 }
+
 RugbyMen** GameScene::GetRugbyMen()
 {
 	return rugby;
