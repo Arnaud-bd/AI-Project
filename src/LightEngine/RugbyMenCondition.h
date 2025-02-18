@@ -20,6 +20,12 @@ public:
 	bool OnTest(RugbyMen* owner) override;
 };
 
+class RugbyMenCondition_AlliesGotBall : public Condition<RugbyMen>
+{
+public:
+	bool OnTest(RugbyMen* owner) override;
+};
+
 class RugbyMenCondition_GotBall : public Condition<RugbyMen>
 {
 public:

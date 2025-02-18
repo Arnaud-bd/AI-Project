@@ -11,6 +11,7 @@ class RugbyMen :public Entity
 	Zone* pMyZone;
 	Zone* pMyGoal;
 	float mSpeed = 100.f;
+	bool mGotBall = false;
 
 	enum State
 	{
