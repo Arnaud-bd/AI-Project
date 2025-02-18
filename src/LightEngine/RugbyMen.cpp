@@ -153,7 +153,7 @@ void RugbyMen::SetClosestMate(RugbyMen* mate)
 void RugbyMen::CheckGoal()
 {
 	sf::Vector2f pos = GetPosition();
-	if (pos.x > pMyGoal->xMin && pos.x < pMyGoal->xMax)
+	if (pos.x >= pMyGoal->xMin && pos.x <= pMyGoal->xMax)
 	{
 		GameScene* scene = GetScene<GameScene>();
 		scene->ResetScene(this);

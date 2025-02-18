@@ -45,7 +45,7 @@ public:
 
 class RugbyMenAction_HasBall : public Action<RugbyMen>
 {
-	float mBoostTimer = 3.f;
+	float mBoostTimer = 1.5f;
 	float mBoostProcess = 0.f;
 
 public:
