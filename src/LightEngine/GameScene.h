@@ -75,6 +75,7 @@ public:
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
 	void UpdateScore();
+	void IncrementScore(RugbyMen* pRugbyMen);
 	void ResetScene(RugbyMen* pRugbyMen);  
 	bool SetDebugMod();
 	Ball* GetBall();

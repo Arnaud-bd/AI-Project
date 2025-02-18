@@ -135,11 +135,26 @@ void GameScene::UpdateScore()
 {
 	//Todo verifie si quelqu'un a marque
 	// incremenete score
-	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mGreenScore);
+	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mRedScore);
+}
+
+void GameScene::IncrementScore(RugbyMen* pRugbyMen)
+{
+	if (pRugbyMen->IsTag(Tag::GREEN))
+	{
+		mGreenScore++;
+		return;
+	}
+	else if (pRugbyMen->IsTag(Tag::RED))
+	{
+		mRedScore++;
+		return;
+	}
 }
 
 void GameScene::ResetScene(RugbyMen* pRugbyMen )
 {
+	IncrementScore(pRugbyMen);
 	for (int i = 0; i < RUGBYMEN_COUNT / 2; i++)
 	{
 		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]);
@@ -150,8 +165,9 @@ void GameScene::ResetScene(RugbyMen* pRugbyMen )
 		rugby[i]->SetPosition(mPositions[i][0], mPositions[i][1]); 
 		rugby[i]->SetBaseSate(); 
 	}
-	int i = rand() % 6;
-	mBall->ChangeOwner(GetEnnemies(pRugbyMen)[i]);
+	int i = rand() % 5;
+	std::vector<RugbyMen*> rgb = GetEnnemies(pRugbyMen);
+	mBall->ChangeOwner(rgb[i]);
 }
 
 
