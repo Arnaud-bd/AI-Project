@@ -3,7 +3,7 @@
 
 #include "RugbymenAction.h"
 #include "RugbyMenCondition.h"
-
+#include <iostream>
 #include "Debug.h"						
 
 
@@ -162,6 +162,8 @@ void RugbyMen::CheckGoal()
 
 void RugbyMen::SetBaseSate()
 {
+	mSpeed = 100.f;
+	mInvincible = false;
 	mStateMachine.SetState(StartGame);
 }
 
@@ -212,12 +214,15 @@ void RugbyMen::SetInTeam(bool id)
 void RugbyMen::LoseInvicibility()
 {
 	mInvincible = false;
+	mSpeed = 100.f;
 }
 
 void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
 	mInvincible = true;
+	mSpeed += 50.f;
+	std::cout << "Speed : " << mSpeed << std::endl;
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
@@ -234,9 +239,11 @@ void RugbyMen::OnCollision(Entity* collidedWith)
 {
 	if (collidedWith->IsTag(this->mTag))
 		return;
+
 	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
 	if (rgb == NULL)
 		return;
+
 	if (rgb->GetInvicibility())
 		return;																				  
 

@@ -10,7 +10,12 @@ void RugbyMenAction_Attacking::OnStart(RugbyMen* pRugbyMen)
 
 void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 {
-	if (pRugbyMen->GetPosition().x > mAllyWithball->GetPosition().x - 100.f)
+	float posX = pRugbyMen->GetPosition().x;
+
+	float distWithGoal = abs(posX - pRugbyMen->pMyGoal->xMin);
+	float allyDistWithGoal = abs(mAllyWithball->GetPosition().x - mAllyWithball->pMyGoal->xMin);
+
+	if (allyDistWithGoal > distWithGoal - 100.f)
 	{
 		pRugbyMen->SetDirection(0.f, 0.f, 0.f);
 	}

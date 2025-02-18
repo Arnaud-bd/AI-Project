@@ -6,6 +6,8 @@ class Ball : public Entity
 {
 	RugbyMen* mOwner;
 	RugbyMen* mLastOwner;
+	float mWindowHeight;
+	float mWindowWidth;
 
 private:
 	void OnInitialize() override;

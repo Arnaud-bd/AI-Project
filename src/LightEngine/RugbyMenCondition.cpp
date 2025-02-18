@@ -7,12 +7,22 @@ bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
     //D�tecter si des enemies sont trop proches
     std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetEnnemies(owner);
     sf::Vector2f ownerPos = owner->GetPosition();
+
+    float EnemiDistWithGoal;
+    float distWithGoal = abs(ownerPos.x - owner->pMyGoal->xMin);
+
     for (int i = 0; i < rgb.size(); i++)
     {
         if (owner == rgb[i])
             continue;
 
         sf::Vector2f pos = rgb[i]->GetPosition();
+
+        EnemiDistWithGoal = abs(pos.x - owner->pMyGoal->xMin);
+
+        if (EnemiDistWithGoal > distWithGoal)
+            continue;
+
         if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
         {
             return true;
@@ -26,19 +36,27 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
     //D�tecter si des Alli�s sont assez proches pour une passe
     std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
     sf::Vector2f ownerPos = owner->GetPosition();
+
     float closestDistance = 100000.f;
     float tmpDistance;
+    float allyDistWithGoal;
+
     RugbyMen* closestMate = nullptr;
+
+    float distWithGoal = abs(ownerPos.x - owner->pMyGoal->xMin);
 
     for (int i = 0; i < rgb.size(); i++)
     {
         if (owner == rgb[i])
             continue;
 
-        if (owner->GetPosition().x < rgb[i]->GetPosition().x)
+        sf::Vector2f pos = rgb[i]->GetPosition();
+
+        allyDistWithGoal = abs(pos.x - rgb[i]->pMyGoal->xMin);
+
+        if (allyDistWithGoal < distWithGoal)
             continue;
 
-        sf::Vector2f pos = rgb[i]->GetPosition();
         tmpDistance = Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y);
 
         if (tmpDistance < closestDistance)
