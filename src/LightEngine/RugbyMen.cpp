@@ -79,6 +79,13 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
+
+		//-> Defending
+		{
+			auto transition = pPassing->CreateTransition(State::Defending);
+
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+		}
 	}
 
 	//HasBall
@@ -98,6 +105,7 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_EnemiesNear>();
 			transition->AddCondition<RugbyMenCondition_AlliesNear>();
+			transition->AddCondition<RugbyMenCondition_IsNotInvincible>();
 		}
 	}
 
@@ -140,6 +148,8 @@ void RugbyMen::Pass()
 void RugbyMen::SetClosestMate(RugbyMen* mate)
 {
 	mClosestmate = mate;
+}
+
 void RugbyMen::CheckGoal()
 {
 	if (RugbyHasBall() == false)
@@ -208,7 +218,6 @@ void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
 	mInvincible = true;
-
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)

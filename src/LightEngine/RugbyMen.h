@@ -57,5 +57,6 @@ protected:
 	friend class RugbyMenCondition_EnemiesGotBall;
 	friend class RugbyMenCondition_AlliesGotBall;
 	friend class RugbyMenCondition_GotBall;
+	friend class RugbyMenCondition_IsNotInvincible;
 };
 
