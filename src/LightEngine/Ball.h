@@ -10,5 +10,7 @@ private:
 	void OnInitialize() override;
 
 	void OnUpdate() override;
+ public:
+	 void ChangeOwner(RugbyMen* newOwner);
 };
 

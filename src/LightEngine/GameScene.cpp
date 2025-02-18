@@ -4,8 +4,6 @@
 
 #include "Ball.h"
 
-
-
 #include "Debug.h"
 
 #define NUMBER_OF_AREA 3 
@@ -65,6 +63,7 @@ void GameScene::OnInitialize()
 
 	mBall = CreateEntity<Ball>(10.f, sf::Color(255, 10, 180, 100));
 }
+
 RugbyMen** GameScene::GetRugbyMen()
 {
 	return rugby;
@@ -134,7 +133,7 @@ void GameScene::OnUpdate()
 
 void GameScene::UpdateScore()
 {
-	//Todo verifie si quelqu'un a marqu�
+	//Todo verifie si quelqu'un a marque
 	// incremenete score
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mGreenScore);
 }

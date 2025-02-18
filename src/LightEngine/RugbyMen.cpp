@@ -6,6 +6,19 @@
 
 #include "Debug.h"						
 
+void RugbyMen::OnCollision(Entity* collidedWith)
+{
+	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
+	GameScene* scene = GetScene<GameScene>();
+	if (collidedWith->IsTag(this->mTag))
+		return;
+	if (rgb == scene->GetPlayerWithBall())
+	{
+		scene->GetBall()->ChangeOwner(this);		 
+	}
+
+}
+
 void RugbyMen::OnInitialize()
 {
 	SetRigidBody(true);
@@ -119,6 +132,11 @@ const char* RugbyMen::GetStateName(State state) const
 	}
 }
 
+void RugbyMen::LoseBall()
+{
+	mGotBall = false;
+}				   
+
 void RugbyMen::OnUpdate()
 {
 	const sf::Vector2f& position = GetPosition();
@@ -157,6 +175,7 @@ void RugbyMen::SetInTeam(bool id)
 void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
+
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
