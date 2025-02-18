@@ -25,8 +25,6 @@ void GameScene::OnInitialize()
 	int xMaxGoal = width / 10;
 	int yMaxGoal = height;
 
-	pEntitySelected = nullptr; 
-
 	int rugbyMenRadius = 40.f;
 
 	for (int  i = 0; i < NUMBER_OF_AREA; i++)
@@ -72,17 +70,28 @@ void GameScene::TrySetSelectedEntity(RugbyMen* pEntity, int x, int y)
 {
 	if (pEntity->IsInside(x, y) == false)
 		return;
-
-	pEntitySelected = pEntity;
+	if (pEntity->GetSelected())
+	{
+		pEntity->UnSelected();
+		return;
+	}
+	RugbyMen* rgb = GetPlayerSelected();
+	if (rgb == nullptr)
+	{
+		pEntity->IsSelected();
+		return;
+	}
+		
+	if (pEntity != rgb)
+	{
+		pEntity->IsSelected();
+		rgb->UnSelected();				    
+	}
+	
 }
 void GameScene::OnEvent(const sf::Event& event)
 {
-	if ( sf::Keyboard::isKeyPressed (sf::Keyboard::A) )
-	{
-		
-	}
-	if (DebugMod == false)
-		return;
+
 	if (event.type != sf::Event::EventType::MouseButtonPressed)
 		return;
 
@@ -97,9 +106,10 @@ void GameScene::OnEvent(const sf::Event& event)
 
 	if (event.mouseButton.button == sf::Mouse::Button::Left)
 	{
+		RugbyMen* pEntitySelected = GetPlayerSelected();
 		if (pEntitySelected != nullptr)
 		{
-			pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);
+			pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);	    
 		}
 	}
 	
@@ -107,10 +117,10 @@ void GameScene::OnEvent(const sf::Event& event)
 
 void GameScene::OnUpdate()
 {
-	if (pEntitySelected != nullptr)
+	/*if (pEntitySelected != nullptr)
 	{
 		sf::Vector2f position = pEntitySelected->GetPosition();
-	}
+	}*/
 	sf::Color color(100, 10, 10, 255);
 	if (DebugMod)
 	{
@@ -191,6 +201,16 @@ RugbyMen* GameScene::GetPlayerWithBall()
 		if (rugby[i]->RugbyHasBall())
 			return rugby[i];
 	}
+}
+
+RugbyMen* GameScene::GetPlayerSelected()
+{
+	for (int i = 0; i < RUGBYMEN_COUNT; i++)
+	{
+		if (rugby[i]->GetSelected())
+			return rugby[i];
+	};
+	return nullptr;
 }
 
 std::vector<RugbyMen*>& GameScene::GetAllies(RugbyMen* pRugbyMen)

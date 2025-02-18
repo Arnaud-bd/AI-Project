@@ -110,3 +110,9 @@ bool RugbyMenCondition_IsNotInvincible::OnTest(RugbyMen* owner)
 {
     return !owner->GetInvicibility();
 }
+bool RugbMenCondition_IsSelected::OnTest(RugbyMen* owner)
+{
+    return owner->GetSelected();
+}
+
+

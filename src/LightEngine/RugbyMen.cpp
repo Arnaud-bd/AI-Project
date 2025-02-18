@@ -48,6 +48,12 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
 		}
+		//-> Selected
+		{
+			auto transition = pAttacking->CreateTransition(State::Selected);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>();
+		}
 	}
 
 	//Defending
@@ -66,6 +72,12 @@ void RugbyMen::OnInitialize()
 			auto transition = pDefending->CreateTransition(State::HasBall);
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
+		}
+		//-> Selected
+		{
+			auto transition = pDefending->CreateTransition(State::Selected);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>();
 		}
 	}
 
@@ -107,8 +119,23 @@ void RugbyMen::OnInitialize()
 			transition->AddCondition<RugbyMenCondition_AlliesNear>();
 			transition->AddCondition<RugbyMenCondition_IsNotInvincible>();
 		}
-	}
+		//-> Selected
+		{
+			auto transition = pHasBall->CreateTransition(State::Selected);
 
+			transition->AddCondition<RugbMenCondition_IsSelected>();
+		}
+	}
+	//Selected
+	{
+		RugbyMenAction_Selected* pSelected = mStateMachine.CreateAction<RugbyMenAction_Selected>(State::Selected);
+		//-> StartGame
+		{
+			auto transition =pSelected->CreateTransition(State::StartGame);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>(false);
+		}
+	}
 	mStateMachine.SetState(State::StartGame);
 }							
 
@@ -172,6 +199,21 @@ bool RugbyMen::GetInvicibility()
 	return mInvincible;
 }
 
+bool RugbyMen::GetSelected()	    
+{
+	return mSelected;
+}
+
+void RugbyMen::UnSelected()		  
+{
+	mSelected = false;
+}
+
+void RugbyMen::IsSelected()
+{
+	 mSelected = true;
+}
+
 void RugbyMen::OnUpdate()
 {
 	
@@ -222,7 +264,6 @@ void RugbyMen::ReceiveBall()
 	mGotBall = true;
 	mInvincible = true;
 	mSpeed += 50.f;
-	std::cout << "Speed : " << mSpeed << std::endl;
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
@@ -235,6 +276,7 @@ bool RugbyMen::RugbyHasBall()
 {
 	return mGotBall;
 }
+
 void RugbyMen::OnCollision(Entity* collidedWith)
 {
 	if (collidedWith->IsTag(this->mTag))
