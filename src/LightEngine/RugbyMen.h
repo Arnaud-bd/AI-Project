@@ -13,7 +13,7 @@ class RugbyMen :public Entity
 	float mSpeed = 100.f;
 	bool mGotBall = false;
 	bool mInvincible = false;
-		  
+	bool mSelected = false;
 	enum State
 	{
 		StartGame,
@@ -21,6 +21,7 @@ class RugbyMen :public Entity
 		Defending,
 		Passing,
 		HasBall,
+		Selected,
 
 		Count
 	};
@@ -38,6 +39,9 @@ public:
 	void CheckGoal(); 
 	void SetBaseSate();
 	bool GetInvicibility();
+	bool GetSelected();
+	void UnSelected();
+	void IsSelected();
 protected:
 	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;
@@ -47,11 +51,13 @@ protected:
 	friend class RugbyMenAction_Defending;
 	friend class RugbyMenAction_Passing;
 	friend class RugbyMenAction_HasBall;
+	friend class RugbyMenAction_Selected;
 
 	friend class RugbyMenCondition_EnemiesNear;
 	friend class RugbyMenCondition_AlliesNear;
 	friend class RugbyMenCondition_EnemiesGotBall;
 	friend class RugbyMenCondition_AlliesGotBall;
 	friend class RugbyMenCondition_GotBall;
+	friend class RugbMenCondition_IsSelected;
 };
 

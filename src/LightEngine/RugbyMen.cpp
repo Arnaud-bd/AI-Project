@@ -48,6 +48,12 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
 		}
+		//-> Selected
+		{
+			auto transition = pAttacking->CreateTransition(State::Selected);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>();
+		}
 	}
 
 	//Defending
@@ -67,6 +73,12 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
 		}
+		//-> Selected
+		{
+			auto transition = pDefending->CreateTransition(State::Selected);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>();
+		}
 	}
 
 	//Passing
@@ -79,6 +91,7 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
+
 	}
 
 	//HasBall
@@ -99,8 +112,23 @@ void RugbyMen::OnInitialize()
 			transition->AddCondition<RugbyMenCondition_EnemiesNear>();
 			transition->AddCondition<RugbyMenCondition_AlliesNear>();
 		}
-	}
+		//-> Selected
+		{
+			auto transition = pHasBall->CreateTransition(State::Selected);
 
+			transition->AddCondition<RugbMenCondition_IsSelected>();
+		}
+	}
+	//Selected
+	{
+		RugbyMenAction_Selected* pSelected = mStateMachine.CreateAction<RugbyMenAction_Selected>(State::Selected);
+		//-> StartGame
+		{
+			auto transition =pSelected->CreateTransition(State::StartGame);
+
+			transition->AddCondition<RugbMenCondition_IsSelected>(false);
+		}
+	}
 	mStateMachine.SetState(State::StartGame);
 }							
 
@@ -144,6 +172,21 @@ void RugbyMen::SetBaseSate()
 bool RugbyMen::GetInvicibility()
 {
 	return mInvincible;
+}
+
+bool RugbyMen::GetSelected()	    
+{
+	return mSelected;
+}
+
+void RugbyMen::UnSelected()		  
+{
+	mSelected = false;
+}
+
+void RugbyMen::IsSelected()
+{
+	 mSelected = true;
 }
 
 void RugbyMen::OnUpdate()
@@ -194,7 +237,6 @@ void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
 	mInvincible = true;
-
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
@@ -207,6 +249,7 @@ bool RugbyMen::RugbyHasBall()
 {
 	return mGotBall;
 }
+
 void RugbyMen::OnCollision(Entity* collidedWith)
 {
 	if (collidedWith->IsTag(this->mTag))

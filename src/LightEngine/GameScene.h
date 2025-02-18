@@ -60,8 +60,7 @@ private:
 		{&mZone[2], &mGoal[0]},
 		{&mZone[2], &mGoal[0]}
 	};
-
-	RugbyMen* pEntitySelected;	   
+ 
 	std::vector<RugbyMen*> RugbyMensRed;	  
 	std::vector<RugbyMen*> RugbyMensGreen;
 	int mRedScore, mGreenScore;
@@ -80,6 +79,7 @@ public:
 	bool SetDebugMod();
 	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
+	RugbyMen* GetPlayerSelected();
 	std::vector<RugbyMen*>& GetAllies(RugbyMen* pRugbyMen);
 	std::vector<RugbyMen*>& GetEnnemies(RugbyMen* pRugbyMen);	  
 };
