@@ -89,11 +89,19 @@ void GameScene::TrySetSelectedEntity(RugbyMen* pEntity, int x, int y)
 	}
 	
 }
+void GameScene::ForcedPass(RugbyMen* pEntity, int x, int y)
+{
+	if (pEntity->IsInside(x, y) == false)
+		return;
+	mBall->Pass(pEntity);
+}
 void GameScene::OnEvent(const sf::Event& event)
 {
 
-	if (event.type != sf::Event::EventType::MouseButtonPressed)
-		return;
+	if (event.type == sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+	{
+
+	}
 
 	if (event.mouseButton.button == sf::Mouse::Button::Right)
 	{
@@ -111,6 +119,14 @@ void GameScene::OnEvent(const sf::Event& event)
 		{
 			pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);	    
 		}
+	}
+	if (event.mouseButton.button == sf::Mouse::Button::Middle)
+	{
+		for (int i = 0; i < 10; i++)
+		{
+			ForcedPass(rugby[i], event.mouseButton.x, event.mouseButton.y);
+		}
+
 	}
 	
 }
@@ -146,6 +162,21 @@ void GameScene::UpdateScore()
 	//Todo verifie si quelqu'un a marque
 	// incremenete score
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mRedScore);
+}
+
+void GameScene::CanPass()
+{
+	RugbyMen* rgb = GetPlayerWithBall();
+	sf::Color color = sf::Color::Red;
+	std::vector<RugbyMen*> rgbs =  GetAllies(rgb);
+	for (int i = 0; i < rgbs.size(); i++)
+	{
+		if (true)
+		{
+
+		}  
+	}
+	
 }
 
 void GameScene::IncrementScore(RugbyMen* pRugbyMen)

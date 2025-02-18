@@ -70,10 +70,12 @@ private:
 public:
 	RugbyMen** GetRugbyMen();
 	void TrySetSelectedEntity(RugbyMen* pEntity, int x, int y); 
-	void OnInitialize() override;
+	void ForcedPass(RugbyMen* pEntity, int x, int y);
+	void OnInitialize() override;   
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
 	void UpdateScore();
+	void CanPass();
 	void IncrementScore(RugbyMen* pRugbyMen);
 	void ResetScene(RugbyMen* pRugbyMen);  
 	bool SetDebugMod();
