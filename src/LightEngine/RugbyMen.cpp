@@ -18,7 +18,7 @@ void RugbyMen::OnInitialize()
 		{
 			auto transition = pStartGame->CreateTransition(State::Attacking);
 			
-			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>(false);
+			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
 
 		//-> Defending
@@ -56,7 +56,7 @@ void RugbyMen::OnInitialize()
 		{
 			auto transition = pDefending->CreateTransition(State::Attacking);
 
-			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>(false);
+			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
 
 		//-> HasBall
@@ -75,7 +75,7 @@ void RugbyMen::OnInitialize()
 		{
 			auto transition = pPassing->CreateTransition(State::Attacking);
 
-			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>(false);
+			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
 	}
 
@@ -156,7 +156,7 @@ void RugbyMen::SetInTeam(bool id)
 
 void RugbyMen::ReceiveBall()
 {
-	mStateMachine.SetState(State::HasBall);
+	mGotBall = true;
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
@@ -167,5 +167,5 @@ void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
 
 bool RugbyMen::RugbyHasBall()
 {
-	return mStateMachine.GetCurrentState() == HasBall;
+	return mGotBall;
 }

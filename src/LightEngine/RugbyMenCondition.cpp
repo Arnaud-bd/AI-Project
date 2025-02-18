@@ -10,7 +10,7 @@ bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
     for (int i = 0; i < rgb.size(); i++)
     {
         sf::Vector2f pos = rgb[i]->GetPosition();
-        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 5)
+        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
         {
             return true;
         }
@@ -26,7 +26,7 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
     for (int i = 0; i < rgb.size(); i++)
     {
         sf::Vector2f pos = rgb[i]->GetPosition();
-        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 5)
+        if (Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y) < 300.f)
         {
             return true;
         }
@@ -47,8 +47,22 @@ bool RugbyMenCondition_EnemiesGotBall::OnTest(RugbyMen* owner) //La ball stocke 
     return false;
 }
 
+bool RugbyMenCondition_AlliesGotBall::OnTest(RugbyMen* owner)
+{
+    std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
+    for (int i = 0; i < rgb.size(); i++)
+    {
+        if (rgb[i]->RugbyHasBall())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool RugbyMenCondition_GotBall::OnTest(RugbyMen* owner)
 {
-    //Passer en HasBall si on à la balla
     return owner->RugbyHasBall();
 }
+
+
