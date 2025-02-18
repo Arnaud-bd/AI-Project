@@ -6,18 +6,7 @@
 
 #include "Debug.h"						
 
-void RugbyMen::OnCollision(Entity* collidedWith)
-{
-	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
-	GameScene* scene = GetScene<GameScene>();
-	if (collidedWith->IsTag(this->mTag))
-		return;
-	if (rgb == scene->GetPlayerWithBall())
-	{
-		scene->GetBall()->ChangeOwner(this);		 
-	}
 
-}
 
 void RugbyMen::OnInitialize()
 {
@@ -151,12 +140,34 @@ void RugbyMen::Pass()
 void RugbyMen::SetClosestMate(RugbyMen* mate)
 {
 	mClosestmate = mate;
+void RugbyMen::CheckGoal()
+{
+	if (RugbyHasBall() == false)
+		return;
+	sf::Vector2f pos = GetPosition();
+	if (pos.x > pMyGoal->xMin && pos.x < pMyGoal->xMin)
+	{
+		GameScene* scene = GetScene<GameScene>();
+	}
+}
+
+void RugbyMen::SetBaseSate()
+{
+	mStateMachine.SetState(StartGame);
+}
+
+bool RugbyMen::GetInvicibility()
+{
+	return mInvincible;
 }
 
 void RugbyMen::OnUpdate()
 {
+	
 	const sf::Vector2f& position = GetPosition();
 	const char* stateName = GetStateName((RugbyMen::State)mStateMachine.GetCurrentState());
+
+	
 
 	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
 
@@ -188,9 +199,15 @@ void RugbyMen::SetInTeam(bool id)
 		SetTag(GameScene::Tag::GREEN);
 }
 
+void RugbyMen::LoseInvicibility()
+{
+	mInvincible = false;
+}
+
 void RugbyMen::ReceiveBall()
 {
 	mGotBall = true;
+	mInvincible = true;
 
 }
 
@@ -203,4 +220,21 @@ void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
 bool RugbyMen::RugbyHasBall()
 {
 	return mGotBall;
+}
+void RugbyMen::OnCollision(Entity* collidedWith)
+{
+	if (collidedWith->IsTag(this->mTag))
+		return;
+	RugbyMen* rgb = dynamic_cast<RugbyMen*>(collidedWith);
+	if (rgb == NULL)
+		return;
+	if (rgb->GetInvicibility())
+		return;																				  
+
+	GameScene* scene = GetScene<GameScene>();
+	if (rgb == scene->GetPlayerWithBall())
+	{
+		scene->GetBall()->ChangeOwner(this);
+	}
+
 }

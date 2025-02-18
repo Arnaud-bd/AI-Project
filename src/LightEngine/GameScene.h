@@ -3,7 +3,6 @@
 #include "Scene.h"
 #include "RugbyMen.h"
 
-#define RUGBYMEN_COUNT 10
 
 #define RUGBYMEN_COUNT 10
 
@@ -76,6 +75,7 @@ public:
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
 	void UpdateScore();
+	void ResetScene(RugbyMen* pRugbyMen);  
 	bool SetDebugMod();
 	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
