@@ -62,6 +62,7 @@ void Ball::Pass(RugbyMen* target)
 	GoToDirection(target->GetPosition().x, target->GetPosition().y, 500.f);
 	mLastOwner = mOwner;
 	mOwner = nullptr;
+ 
 }
 
 RugbyMen* Ball::GetOwner()

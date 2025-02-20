@@ -32,7 +32,7 @@ public:
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
 	Ball* mBall;
-
+	RugbyMen* mSelected;
 	float mPositions[RUGBYMEN_COUNT][2] =
 	{
 		{70.f, 70.f},
@@ -60,26 +60,30 @@ private:
 		{&mZone[2], &mGoal[0]},
 		{&mZone[2], &mGoal[0]}
 	};
-
-	RugbyMen* pEntitySelected;	   
+ 
 	std::vector<RugbyMen*> RugbyMensRed;	  
 	std::vector<RugbyMen*> RugbyMensGreen;
 	int mRedScore, mGreenScore;
 	std::string mScore;
 	bool DebugMod = true;
+	bool drawEnablePass = false;
 
 public:
 	RugbyMen** GetRugbyMen();
 	void TrySetSelectedEntity(RugbyMen* pEntity, int x, int y); 
-	void OnInitialize() override;
+	void ForcedPass(RugbyMen* pEntity, int x, int y);
+	void OnInitialize() override;   
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
 	void UpdateScore();
+	void SetDrawEnablePass();
 	void IncrementScore(RugbyMen* pRugbyMen);
 	void ResetScene(RugbyMen* pRugbyMen);  
 	bool SetDebugMod();
+	void DrawEnablePass();
 	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
+	RugbyMen* GetPlayerSelected();
 	std::vector<RugbyMen*>& GetAllies(RugbyMen* pRugbyMen);
 	std::vector<RugbyMen*>& GetEnnemies(RugbyMen* pRugbyMen);	  
 };

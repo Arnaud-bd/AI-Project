@@ -43,3 +43,4 @@ class RugbyMenCondition_BallIsFar : public Condition<RugbyMen>
 public:
 	bool OnTest(RugbyMen* owner) override;
 };
+

@@ -15,7 +15,7 @@ class RugbyMen :public Entity
 	float mSpeed = 100.f;
 	bool mGotBall = false;
 	bool mInvincible = false;
-		  
+	bool mSelected = false;
 	enum State
 	{
 		StartGame,
@@ -24,6 +24,7 @@ class RugbyMen :public Entity
 		Passing,
 		HasBall,
 		Marking,
+
 
 		Count
 	};
@@ -46,6 +47,9 @@ public:
 	void CheckGoal(); 
 	void SetBaseSate();
 	bool GetInvicibility();
+	bool GetSelected();
+	void UnSelected();
+	void IsSelected();
 protected:
 	void OnCollision(Entity* collidedWith) override;
 	void OnInitialize() override;

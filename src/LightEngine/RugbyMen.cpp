@@ -143,6 +143,7 @@ void RugbyMen::OnInitialize()
 			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
 		}
 	}
+
 	mStateMachine.SetState(State::StartGame);
 }							
 
@@ -217,6 +218,21 @@ bool RugbyMen::GetInvicibility()
 	return mInvincible;
 }
 
+bool RugbyMen::GetSelected()	    
+{
+	return mSelected;
+}
+
+void RugbyMen::UnSelected()		  
+{
+	mSelected = false;
+}
+
+void RugbyMen::IsSelected()
+{
+	 mSelected = true;
+}
+
 void RugbyMen::OnUpdate()
 {
 	
@@ -228,7 +244,8 @@ void RugbyMen::OnUpdate()
 
 	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
 
-	mStateMachine.Update();
+	if(mSelected == false )
+		mStateMachine.Update();
 
 	float xPos = GetPosition().x;
 	float yPos = GetPosition().y;
@@ -267,7 +284,6 @@ void RugbyMen::ReceiveBall()
 	mGotBall = true;
 	mInvincible = true;
 	mSpeed += 50.f;
-	std::cout << "Speed : " << mSpeed << std::endl;
 }
 
 void RugbyMen::SetZones(Zone* _zone, Zone* _goal)
@@ -280,6 +296,7 @@ bool RugbyMen::RugbyHasBall()
 {
 	return mGotBall;
 }
+
 void RugbyMen::OnCollision(Entity* collidedWith)
 {
 	if (collidedWith->IsTag(this->mTag))
