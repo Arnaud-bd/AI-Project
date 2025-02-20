@@ -13,7 +13,7 @@ int main()
 {
     GameManager* pInstance = GameManager::Get();
 
-	pInstance->CreateWindow(1280, 720, "GameScene", 60, sf::Color(10,20,100,100));
+	pInstance->CreateWindow(1280, 720, "GameScene", 60, sf::Color(35,90,140,50));
 	
 	pInstance->LaunchScene<GameScene>();
 
