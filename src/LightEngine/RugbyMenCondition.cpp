@@ -65,9 +65,4 @@ bool RugbyMenCondition_GotBall::OnTest(RugbyMen* owner)
     return owner->RugbyHasBall();
 }
 
-bool RugbMenCondition_IsSelected::OnTest(RugbyMen* owner)
-{
-    return owner->GetSelected();
-}
-
 

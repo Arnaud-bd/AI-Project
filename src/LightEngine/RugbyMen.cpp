@@ -48,12 +48,6 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
 		}
-		//-> Selected
-		{
-			auto transition = pAttacking->CreateTransition(State::Selected);
-
-			transition->AddCondition<RugbMenCondition_IsSelected>();
-		}
 	}
 
 	//Defending
@@ -72,12 +66,6 @@ void RugbyMen::OnInitialize()
 			auto transition = pDefending->CreateTransition(State::HasBall);
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
-		}
-		//-> Selected
-		{
-			auto transition = pDefending->CreateTransition(State::Selected);
-
-			transition->AddCondition<RugbMenCondition_IsSelected>();
 		}
 	}
 
@@ -111,22 +99,6 @@ void RugbyMen::OnInitialize()
 
 			transition->AddCondition<RugbyMenCondition_EnemiesNear>();
 			transition->AddCondition<RugbyMenCondition_AlliesNear>();
-		}
-		//-> Selected
-		{
-			auto transition = pHasBall->CreateTransition(State::Selected);
-
-			transition->AddCondition<RugbMenCondition_IsSelected>();
-		}
-	}
-	//Selected
-	{
-		RugbyMenAction_Selected* pSelected = mStateMachine.CreateAction<RugbyMenAction_Selected>(State::Selected);
-		//-> StartGame
-		{
-			auto transition =pSelected->CreateTransition(State::StartGame);
-
-			transition->AddCondition<RugbMenCondition_IsSelected>(false);
 		}
 	}
 	mStateMachine.SetState(State::StartGame);
@@ -200,7 +172,8 @@ void RugbyMen::OnUpdate()
 
 	Debug::DrawText(position.x, position.y - 50, stateName, 0.5f, 0.5f, sf::Color::Red);
 
-	mStateMachine.Update();
+	if(mSelected == false )
+		mStateMachine.Update();
 
 	float xPos = GetPosition().x;
 	float yPos = GetPosition().y;

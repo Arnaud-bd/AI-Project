@@ -32,9 +32,6 @@ public:
 	bool OnTest(RugbyMen* owner) override;
 };
 
-class RugbMenCondition_IsSelected : public Condition<RugbyMen>
-{
-	bool OnTest(RugbyMen* owner) override;
-};
+
 
 
