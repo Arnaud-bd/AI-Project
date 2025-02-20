@@ -13,17 +13,22 @@ void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 {
 	float posX = pRugbyMen->GetPosition().x;
 	float posY = pRugbyMen->GetPosition().y;
-	float poXc = mAllyWithball->GetPosition().x;
+	float posAllieX = mAllyWithball->GetPosition().x;
+	float posAllieY = mAllyWithball->GetPosition().y;
 	float distWithGoal = abs(posX - pRugbyMen->pMyGoal->xMin);
-	float allyDistWithGoal = abs(mAllyWithball->GetPosition().x - mAllyWithball->pMyGoal->xMin);
+	float allyDistWithGoal = abs(posAllieX - mAllyWithball->pMyGoal->xMin);
 
 	if (allyDistWithGoal > distWithGoal - 100.f)
 	{
-		pRugbyMen->GoToDirection((poXc - 25.f), posY,50.f);
+		pRugbyMen->GoToDirection((posAllieX - 25.f), posY,50.f);
+	}
+	else if (posAllieY <= pRugbyMen->pMyZone->yMax && posAllieY >= pRugbyMen->pMyZone->yMin)
+	{
+		pRugbyMen->GoToDirection(posAllieX, posAllieY, pRugbyMen->mSpeed);
 	}
 	else
 	{
-		pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
+		pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin,posY, pRugbyMen->mSpeed);
 	}
 }
 

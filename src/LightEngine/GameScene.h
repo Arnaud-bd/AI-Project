@@ -65,7 +65,7 @@ private:
 	std::vector<RugbyMen*> RugbyMensGreen;
 	int mRedScore, mGreenScore;
 	std::string mScore;
-	bool DebugMod = true;
+	bool DebugMod = false;
 	bool drawEnablePass = false;
 
 public:
@@ -75,7 +75,7 @@ public:
 	void OnInitialize() override;   
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
-	void UpdateScore();
+	void AssembleScore();
 	void SetDrawEnablePass();
 	void IncrementScore(RugbyMen* pRugbyMen);
 	void ResetScene(RugbyMen* pRugbyMen);  
