@@ -40,7 +40,6 @@ public:
 	void OnUpdate(RugbyMen* pRugbyMen) override {}
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
-	friend RugbyMen;
 };
 
 class RugbyMenAction_HasBall : public Action<RugbyMen>
@@ -53,6 +52,14 @@ public:
 	void OnUpdate(RugbyMen* pRugbyMen) override;
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
-	friend RugbyMen;
 };
 
+class RugbyMenAction_Marking : public Action<RugbyMen>
+{
+
+public:
+	void OnStart(RugbyMen* pRugbyMen) override;
+	void OnUpdate(RugbyMen* pRugbyMen) override;
+	void OnEnd(RugbyMen* pRugbyMen) override {}
+
+};

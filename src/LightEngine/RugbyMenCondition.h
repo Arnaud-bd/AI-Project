@@ -37,3 +37,9 @@ class RugbyMenCondition_IsNotInvincible : public Condition<RugbyMen>
 public:
 	bool OnTest(RugbyMen* owner) override;
 };
+
+class RugbyMenCondition_BallIsFar : public Condition<RugbyMen>
+{
+public:
+	bool OnTest(RugbyMen* owner) override;
+};

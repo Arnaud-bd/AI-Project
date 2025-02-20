@@ -40,6 +40,7 @@ void RugbyMen::OnInitialize()
 			auto transition = pAttacking->CreateTransition(State::Defending);
 
 			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+			transition->AddCondition<RugbyMenCondition_BallIsFar>(false);
 		}
 
 		//-> HasBall
@@ -47,6 +48,14 @@ void RugbyMen::OnInitialize()
 			auto transition = pAttacking->CreateTransition(State::HasBall);
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
+		}
+
+		//-> Marking
+		{
+			auto transition = pAttacking->CreateTransition(State::Marking);
+
+			transition->AddCondition<RugbyMenCondition_EnemiesGotBall>();
+			transition->AddCondition<RugbyMenCondition_BallIsFar>();
 		}
 	}
 
@@ -66,6 +75,13 @@ void RugbyMen::OnInitialize()
 			auto transition = pDefending->CreateTransition(State::HasBall);
 
 			transition->AddCondition<RugbyMenCondition_GotBall>();
+		}
+
+		//-> Marking
+		{
+			auto transition = pDefending->CreateTransition(State::Marking);
+
+			transition->AddCondition<RugbyMenCondition_BallIsFar>();
 		}
 	}
 
@@ -109,6 +125,24 @@ void RugbyMen::OnInitialize()
 		}
 	}
 
+	//Marking
+	{
+		RugbyMenAction_Marking* pMarking = mStateMachine.CreateAction<RugbyMenAction_Marking>(State::Marking);
+
+		//-> Defending
+		{
+			auto transition = pMarking->CreateTransition(State::Defending);
+
+			transition->AddCondition<RugbyMenCondition_BallIsFar>(false);
+		}
+
+		//-> Attacking
+		{
+			auto transition = pMarking->CreateTransition(State::Attacking);
+
+			transition->AddCondition<RugbyMenCondition_AlliesGotBall>();
+		}
+	}
 	mStateMachine.SetState(State::StartGame);
 }							
 
@@ -125,6 +159,7 @@ const char* RugbyMen::GetStateName(State state) const
 	case Defending: return "Defending";
 	case Passing: return "Passing";
 	case HasBall: return "HasBall";
+	case Marking: return "Marking";
 	default: return "Unknown";
 	}
 }
@@ -140,14 +175,24 @@ void RugbyMen::Pass()
 		return;
 
 	Ball* ball = GetScene<GameScene>()->GetBall();
-	ball->Pass(mClosestmate);
+	ball->Pass(mClosestMate);
 	LoseBall();
 
 }
 
 void RugbyMen::SetClosestMate(RugbyMen* mate)
 {
-	mClosestmate = mate;
+	mClosestMate = mate;
+}
+
+void RugbyMen::SetClosestEnemy(RugbyMen* enemy)
+{
+	mClosestEnemy = enemy;
+}
+
+RugbyMen* RugbyMen::GetClosestEnemy()
+{
+	return mClosestEnemy;
 }
 
 void RugbyMen::CheckGoal()

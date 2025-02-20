@@ -8,7 +8,8 @@ enum Tag;
 class RugbyMen :public Entity
 {
 	StateMachine<RugbyMen> mStateMachine;
-	RugbyMen* mClosestmate;
+	RugbyMen* mClosestMate;
+	RugbyMen* mClosestEnemy;
 	Zone* pMyZone;
 	Zone* pMyGoal;
 	float mSpeed = 100.f;
@@ -22,6 +23,7 @@ class RugbyMen :public Entity
 		Defending,
 		Passing,
 		HasBall,
+		Marking,
 
 		Count
 	};
@@ -38,6 +40,8 @@ public:
 	void LoseBall();
 	void Pass();
 	void SetClosestMate(RugbyMen* mate);
+	void SetClosestEnemy(RugbyMen* mate);
+	RugbyMen* GetClosestEnemy();
 
 	void CheckGoal(); 
 	void SetBaseSate();
@@ -47,10 +51,12 @@ protected:
 	void OnInitialize() override;
 	void OnUpdate() override;
 
+	friend class RugbyMenAction_StartGame;
 	friend class RugbyMenAction_Attacking;
 	friend class RugbyMenAction_Defending;
 	friend class RugbyMenAction_Passing;
 	friend class RugbyMenAction_HasBall;
+	friend class RugbyMenAction_Marking;
 
 	friend class RugbyMenCondition_EnemiesNear;
 	friend class RugbyMenCondition_AlliesNear;
@@ -58,5 +64,6 @@ protected:
 	friend class RugbyMenCondition_AlliesGotBall;
 	friend class RugbyMenCondition_GotBall;
 	friend class RugbyMenCondition_IsNotInvincible;
+	friend class RugbyMenCondition_BallIsFar;
 };
 
