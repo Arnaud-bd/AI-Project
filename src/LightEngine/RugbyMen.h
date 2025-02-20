@@ -22,7 +22,7 @@ class RugbyMen :public Entity
 		Defending,
 		Passing,
 		HasBall,
-		Selected,
+
 
 		Count
 	};
@@ -55,14 +55,11 @@ protected:
 	friend class RugbyMenAction_Defending;
 	friend class RugbyMenAction_Passing;
 	friend class RugbyMenAction_HasBall;
-	friend class RugbyMenAction_Selected;
 
 	friend class RugbyMenCondition_EnemiesNear;
 	friend class RugbyMenCondition_AlliesNear;
 	friend class RugbyMenCondition_EnemiesGotBall;
 	friend class RugbyMenCondition_AlliesGotBall;
 	friend class RugbyMenCondition_GotBall;
-	friend class RugbyMenCondition_IsNotInvincible;
-	friend class RugbMenCondition_IsSelected;
 };
 

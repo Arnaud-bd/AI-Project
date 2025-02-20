@@ -37,9 +37,7 @@ class RugbyMenCondition_IsNotInvincible : public Condition<RugbyMen>
 public:
 	bool OnTest(RugbyMen* owner) override;
 };
-class RugbMenCondition_IsSelected : public Condition<RugbyMen>
-{
-	bool OnTest(RugbyMen* owner) override;
-};
+
+
 
 

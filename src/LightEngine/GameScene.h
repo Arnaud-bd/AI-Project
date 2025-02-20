@@ -32,7 +32,7 @@ public:
 private:
 	RugbyMen* rugby[RUGBYMEN_COUNT];
 	Ball* mBall;
-
+	RugbyMen* mSelected;
 	float mPositions[RUGBYMEN_COUNT][2] =
 	{
 		{70.f, 70.f},

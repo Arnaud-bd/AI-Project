@@ -54,13 +54,3 @@ void RugbyMenAction_HasBall::OnUpdate(RugbyMen* pRugbyMen)
 		pRugbyMen->LoseInvicibility();
 	pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);	  
 }
-
-void RugbyMenAction_Selected::OnStart(RugbyMen* pRugbyMen)
-{
-	
-}
-
-void RugbyMenAction_Selected::OnUpdate(RugbyMen* pRugbyMen)
-{
-
-}
