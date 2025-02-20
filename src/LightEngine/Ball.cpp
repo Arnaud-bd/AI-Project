@@ -63,3 +63,8 @@ void Ball::Pass(RugbyMen* target)
 	mLastOwner = mOwner;
 	mOwner = nullptr;
 }
+
+RugbyMen* Ball::GetOwner()
+{
+	return mOwner;
+}

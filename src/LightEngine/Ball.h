@@ -16,5 +16,6 @@ private:
  public:
 	 void ChangeOwner(RugbyMen* newOwner);
 	 void Pass(RugbyMen* target);
+	 RugbyMen* GetOwner();
 };
 

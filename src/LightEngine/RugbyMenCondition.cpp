@@ -1,6 +1,7 @@
 #include "RugbyMenCondition.h"
 #include "GameScene.h"
 #include "Utils.h"
+#include "Ball.h"
 
 bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
 {
@@ -77,27 +78,27 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
 
 bool RugbyMenCondition_EnemiesGotBall::OnTest(RugbyMen* owner) //La ball stocke son owner donc on peut peut-�tre r�cup�rer le tag de l'owner et le comparer avec notre owner 
 {
-    std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetEnnemies(owner);
-    for (int i = 0; i < rgb.size(); i++)
-    {
-        if (rgb[i]->RugbyHasBall())
-        {
-             return true;
-        }
-    }
-    return false;
+    RugbyMen* ballOwner = owner->GetScene<GameScene>()->GetBall()->GetOwner();
+
+    if (ballOwner == nullptr)
+        return false;
+
+    if (ballOwner->IsTag(owner->mTag))
+        return false;
+
+    return true;
 }
 
 bool RugbyMenCondition_AlliesGotBall::OnTest(RugbyMen* owner)
 {
-    std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
-    for (int i = 0; i < rgb.size(); i++)
-    {
-        if (rgb[i]->RugbyHasBall())
-        {
-            return true;
-        }
-    }
+    RugbyMen* ballOwner = owner->GetScene<GameScene>()->GetBall()->GetOwner();
+
+    if (ballOwner == nullptr)
+        return false;
+
+    if (ballOwner->IsTag(owner->mTag))
+        return true;
+
     return false;
 }
 
