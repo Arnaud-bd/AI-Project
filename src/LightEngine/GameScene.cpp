@@ -6,6 +6,8 @@
 
 #include "Debug.h"
 
+#include "Utils.h"
+
 #define NUMBER_OF_AREA 3 
 
 #define NUMBER_OF_GOAL 2
@@ -93,41 +95,50 @@ void GameScene::ForcedPass(RugbyMen* pEntity, int x, int y)
 {
 	if (pEntity->IsInside(x, y) == false)
 		return;
-	mBall->Pass(pEntity);
+	GetPlayerWithBall()->SetBaseSate();
+	mBall->ChangeOwner(pEntity);
 }
 void GameScene::OnEvent(const sf::Event& event)
 {
-
-	if (event.type == sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+	if (event.type == sf::Event::KeyPressed)
 	{
-
-	}
-
-	if (event.mouseButton.button == sf::Mouse::Button::Right)
-	{
-		for (int i = 0; i < 10; i++)
+		if (event.key.code == sf::Keyboard::A)
 		{
-			TrySetSelectedEntity(rugby[i], event.mouseButton.x, event.mouseButton.y);
-		}
-		
-	}
+			SetDrawEnablePass();
 
-	if (event.mouseButton.button == sf::Mouse::Button::Left)
-	{
-		RugbyMen* pEntitySelected = GetPlayerSelected();
-		if (pEntitySelected != nullptr)
-		{
-			pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);	    
 		}
 	}
-	if (event.mouseButton.button == sf::Mouse::Button::Middle)
+	
+	if (event.type == sf::Event::MouseButtonPressed)
 	{
-		for (int i = 0; i < 10; i++)
+		if (event.mouseButton.button == sf::Mouse::Button::Right)
 		{
-			ForcedPass(rugby[i], event.mouseButton.x, event.mouseButton.y);
-		}
+			for (int i = 0; i < 10; i++)
+			{
+				TrySetSelectedEntity(rugby[i], event.mouseButton.x, event.mouseButton.y);
+			}
+																				    
+		}		 
 
+		if (event.mouseButton.button == sf::Mouse::Button::Left)
+		{
+			RugbyMen* pEntitySelected = GetPlayerSelected();
+			if (pEntitySelected != nullptr)
+			{																						   
+				pEntitySelected->GoToPosition(event.mouseButton.x, event.mouseButton.y, 100.f);
+			}
+		}																				 
+		if (event.mouseButton.button == sf::Mouse::Button::Middle)
+		{
+			for (int i = 0; i < 10; i++)
+			{
+				ForcedPass(rugby[i], event.mouseButton.x, event.mouseButton.y);						  
+			}
+			    
+		}
 	}
+
+	
 	
 }
 
@@ -147,6 +158,10 @@ void GameScene::OnUpdate()
 			color = sf::Color(100, 10 + (i * 50), 10, 255);
 		}
 	}
+	if (drawEnablePass)
+	{
+		DrawEnablePass();
+	}
 	for (int i = 0; i < NUMBER_OF_GOAL; i++)
 	{
 		const Zone& bbaa = mGoal[i];
@@ -164,19 +179,15 @@ void GameScene::UpdateScore()
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mRedScore);
 }
 
-void GameScene::CanPass()
+void GameScene::SetDrawEnablePass()
 {
-	RugbyMen* rgb = GetPlayerWithBall();
-	sf::Color color = sf::Color::Red;
-	std::vector<RugbyMen*> rgbs =  GetAllies(rgb);
-	for (int i = 0; i < rgbs.size(); i++)
+	if (drawEnablePass == true)
 	{
-		if (true)
-		{
-
-		}  
+		drawEnablePass = false;
+		return;
 	}
-	
+	else
+		drawEnablePass = true;
 }
 
 void GameScene::IncrementScore(RugbyMen* pRugbyMen)
@@ -220,6 +231,43 @@ bool GameScene::SetDebugMod()
 		return DebugMod = true;
 }
 
+void GameScene::DrawEnablePass()
+{
+	
+	RugbyMen* rgb  =  GetPlayerWithBall();	 
+	if (rgb == nullptr) {
+		return;
+	}
+	std::vector<RugbyMen*> rgbs = GetAllies(rgb);
+	
+	float rgbX = rgb->GetPosition().x;
+	float rgbY = rgb->GetPosition().y;
+	for (int i = 0; i < rgbs.size(); i++)
+	{
+		float rgbsX = rgbs[i]->GetPosition().x;
+		float rgbsY = rgbs[i]->GetPosition().y;
+		//if (rgb->GetInvicibility())
+		//{
+		//	Debug::DrawLine(rgbX, rgbY, rgbsX, rgbsY, sf::Color::Red);
+		//	continue;
+		//}
+		float dist = Utils::GetDistance(rgbX, rgbY, rgbsX, rgbsY);
+		float distMax = 300.f;
+		if (dist > distMax)
+		{
+			Debug::DrawLine(rgbX, rgbY, rgbsX, rgbsY, sf::Color(255,128,0));
+			continue;
+		}
+		if (dist <= distMax)
+		{
+			Debug::DrawLine(rgbX, rgbY, rgbsX, rgbsY, sf::Color::Green);
+			continue;
+		}
+		
+	}
+
+}
+
 Ball* GameScene::GetBall()
 {
 	return mBall;
@@ -232,6 +280,7 @@ RugbyMen* GameScene::GetPlayerWithBall()
 		if (rugby[i]->RugbyHasBall())
 			return rugby[i];
 	}
+	return nullptr;
 }
 
 RugbyMen* GameScene::GetPlayerSelected()
@@ -240,7 +289,7 @@ RugbyMen* GameScene::GetPlayerSelected()
 	{
 		if (rugby[i]->GetSelected())
 			return rugby[i];
-	};
+	}
 	return nullptr;
 }
 

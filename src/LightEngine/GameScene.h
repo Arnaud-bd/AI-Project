@@ -66,6 +66,7 @@ private:
 	int mRedScore, mGreenScore;
 	std::string mScore;
 	bool DebugMod = true;
+	bool drawEnablePass = false;
 
 public:
 	RugbyMen** GetRugbyMen();
@@ -75,10 +76,11 @@ public:
 	void OnEvent(const sf::Event& event) override;
 	void OnUpdate() override;
 	void UpdateScore();
-	void CanPass();
+	void SetDrawEnablePass();
 	void IncrementScore(RugbyMen* pRugbyMen);
 	void ResetScene(RugbyMen* pRugbyMen);  
 	bool SetDebugMod();
+	void DrawEnablePass();
 	Ball* GetBall();
 	RugbyMen* GetPlayerWithBall();
 	RugbyMen* GetPlayerSelected();
