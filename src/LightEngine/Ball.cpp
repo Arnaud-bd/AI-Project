@@ -36,16 +36,16 @@ void Ball::OnUpdate()
 	float xPos = GetPosition().x;
 	float yPos = GetPosition().y;
 	float radius = GetRadius();
-	if (GetPosition().x < 0.f + radius)
+	if (xPos < 0.f + radius)
 		xPos = 0.f + radius;
 
-	if (GetPosition().x > mWindowWidth - radius)
+	if (xPos > mWindowWidth - radius)
 		xPos = mWindowWidth - radius;
 
-	if (GetPosition().y < 0.f + radius)
+	if (yPos < 0.f + radius)
 		yPos = 0.f + radius;
 
-	if (GetPosition().y > mWindowHeight - radius)
+	if (yPos > mWindowHeight - radius)
 		yPos = mWindowHeight - radius;
 }
 
@@ -63,4 +63,9 @@ void Ball::Pass(RugbyMen* target)
 	mLastOwner = mOwner;
 	mOwner = nullptr;
  
+}
+
+RugbyMen* Ball::GetOwner()
+{
+	return mOwner;
 }

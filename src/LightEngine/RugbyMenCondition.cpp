@@ -1,10 +1,10 @@
 #include "RugbyMenCondition.h"
 #include "GameScene.h"
 #include "Utils.h"
+#include "Ball.h"
 
 bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
 {
-    //D�tecter si des enemies sont trop proches
     std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetEnnemies(owner);
     sf::Vector2f ownerPos = owner->GetPosition();
 
@@ -33,7 +33,6 @@ bool RugbyMenCondition_EnemiesNear::OnTest(RugbyMen* owner)
 
 bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
 {
-    //D�tecter si des Alli�s sont assez proches pour une passe
     std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
     sf::Vector2f ownerPos = owner->GetPosition();
 
@@ -75,29 +74,29 @@ bool RugbyMenCondition_AlliesNear::OnTest(RugbyMen* owner)
     return false;
 }
 
-bool RugbyMenCondition_EnemiesGotBall::OnTest(RugbyMen* owner) //La ball stocke son owner donc on peut peut-�tre r�cup�rer le tag de l'owner et le comparer avec notre owner 
+bool RugbyMenCondition_EnemiesGotBall::OnTest(RugbyMen* owner)
 {
-    std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetEnnemies(owner);
-    for (int i = 0; i < rgb.size(); i++)
-    {
-        if (rgb[i]->RugbyHasBall())
-        {
-             return true;
-        }
-    }
-    return false;
+    RugbyMen* ballOwner = owner->GetScene<GameScene>()->GetBall()->GetOwner();
+
+    if (ballOwner == nullptr)
+        return false;
+
+    if (ballOwner->IsTag(owner->mTag))
+        return false;
+
+    return true;
 }
 
 bool RugbyMenCondition_AlliesGotBall::OnTest(RugbyMen* owner)
 {
-    std::vector<RugbyMen*>  rgb = owner->GetScene<GameScene>()->GetAllies(owner);
-    for (int i = 0; i < rgb.size(); i++)
-    {
-        if (rgb[i]->RugbyHasBall())
-        {
-            return true;
-        }
-    }
+    RugbyMen* ballOwner = owner->GetScene<GameScene>()->GetBall()->GetOwner();
+
+    if (ballOwner == nullptr)
+        return false;
+
+    if (ballOwner->IsTag(owner->mTag))
+        return true;
+
     return false;
 }
 
@@ -111,5 +110,16 @@ bool RugbyMenCondition_IsNotInvincible::OnTest(RugbyMen* owner)
     return !owner->GetInvicibility();
 }
 
+bool RugbyMenCondition_BallIsFar::OnTest(RugbyMen* owner)
+{
+    Ball* ball = owner->GetScene<GameScene>()->GetBall();
+    sf::Vector2f ballPos = ball->GetPosition();
+    sf::Vector2f pos = owner->GetPosition();
 
+    float ballDistance = Utils::GetDistance(ballPos.x, ballPos.y, pos.x, pos.y);
 
+    if (ballDistance > 300.f)
+        return true;
+
+    return false;
+}

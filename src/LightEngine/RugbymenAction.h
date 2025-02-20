@@ -40,12 +40,11 @@ public:
 	void OnUpdate(RugbyMen* pRugbyMen) override {}
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
-	friend RugbyMen;
 };
 
 class RugbyMenAction_HasBall : public Action<RugbyMen>
 {
-	float mBoostTimer = 3.f;
+	float mBoostTimer = 1.5f;
 	float mBoostProcess = 0.f;
 
 public:
@@ -53,6 +52,14 @@ public:
 	void OnUpdate(RugbyMen* pRugbyMen) override;
 	void OnEnd(RugbyMen* pRugbyMen) override {}
 
-	friend RugbyMen;
 };
 
+class RugbyMenAction_Marking : public Action<RugbyMen>
+{
+
+public:
+	void OnStart(RugbyMen* pRugbyMen) override;
+	void OnUpdate(RugbyMen* pRugbyMen) override;
+	void OnEnd(RugbyMen* pRugbyMen) override {}
+
+};

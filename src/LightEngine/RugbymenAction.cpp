@@ -1,5 +1,6 @@
 #include "RugbymenAction.h"
 #include "GameScene.h"
+#include "Utils.h"
 #include <iostream>
 
 void RugbyMenAction_Attacking::OnStart(RugbyMen* pRugbyMen)
@@ -22,7 +23,7 @@ void RugbyMenAction_Attacking::OnUpdate(RugbyMen* pRugbyMen)
 	}
 	else
 	{
-		pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
+		pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);
 	}
 }
 
@@ -53,5 +54,47 @@ void RugbyMenAction_HasBall::OnUpdate(RugbyMen* pRugbyMen)
 	mBoostProcess += pRugbyMen->GetDeltaTime();
 	if (mBoostProcess >= mBoostTimer)
 		pRugbyMen->LoseInvicibility();
-	pRugbyMen->GoToPosition(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);	  
+	pRugbyMen->GoToDirection(pRugbyMen->pMyGoal->xMin, pRugbyMen->GetPosition().y, pRugbyMen->mSpeed);	  
+}
+
+void RugbyMenAction_Marking::OnStart(RugbyMen* pRugbyMen)
+{
+	std::vector<RugbyMen*>  rgb = pRugbyMen->GetScene<GameScene>()->GetEnnemies(pRugbyMen);
+	sf::Vector2f ownerPos = pRugbyMen->GetPosition();
+
+	float closestDistance = 100000.f;
+	float tmpDistance;
+
+	RugbyMen* closestEnemyInZone = nullptr;
+
+	for (int i = 0; i < rgb.size(); i++)
+	{
+		if (pRugbyMen->pMyZone != rgb[i]->pMyZone)
+			continue;
+
+		sf::Vector2f pos = rgb[i]->GetPosition();
+
+		tmpDistance = Utils::GetDistance(pos.x, pos.y, ownerPos.x, ownerPos.y);
+
+		if (tmpDistance < closestDistance)
+		{
+			closestDistance = tmpDistance;
+			closestEnemyInZone = rgb[i];
+		}
+	}
+
+	pRugbyMen->SetClosestEnemy(closestEnemyInZone);
+}
+
+void RugbyMenAction_Marking::OnUpdate(RugbyMen* pRugbyMen)
+{
+	RugbyMen* closest = pRugbyMen->GetClosestEnemy();
+
+	if (!closest)
+	{
+		return;
+	}
+
+	sf::Vector2f pos = closest->GetPosition();
+	pRugbyMen->GoToDirection(pos.x, pos.y, pRugbyMen->mSpeed);
 }

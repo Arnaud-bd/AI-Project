@@ -174,8 +174,6 @@ void GameScene::OnUpdate()
 
 void GameScene::UpdateScore()
 {
-	//Todo verifie si quelqu'un a marque
-	// incremenete score
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mRedScore);
 }
 
