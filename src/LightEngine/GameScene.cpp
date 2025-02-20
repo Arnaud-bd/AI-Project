@@ -64,10 +64,6 @@ void GameScene::OnInitialize()
 	mBall = CreateEntity<Ball>(10.f, sf::Color::Black);
 }
 
-RugbyMen** GameScene::GetRugbyMen()
-{
-	return rugby;
-}
 void GameScene::TrySetSelectedEntity(RugbyMen* pEntity, int x, int y)
 {
 	if (pEntity->IsInside(x, y) == false)
@@ -91,6 +87,7 @@ void GameScene::TrySetSelectedEntity(RugbyMen* pEntity, int x, int y)
 	}
 	
 }
+
 void GameScene::ForcedPass(RugbyMen* pEntity, int x, int y)
 {
 	if (pEntity->IsInside(x, y) == false)
@@ -98,6 +95,7 @@ void GameScene::ForcedPass(RugbyMen* pEntity, int x, int y)
 	GetPlayerWithBall()->SetBaseSate();
 	mBall->ChangeOwner(pEntity);
 }
+
 void GameScene::OnEvent(const sf::Event& event)
 {
 	if (event.type == sf::Event::KeyPressed)
@@ -106,6 +104,10 @@ void GameScene::OnEvent(const sf::Event& event)
 		{
 			SetDrawEnablePass();
 
+		}
+		if (event.key.code == sf::Keyboard::Z)
+		{
+			SetDebugMod();
 		}
 	}
 	
@@ -119,7 +121,6 @@ void GameScene::OnEvent(const sf::Event& event)
 			}
 																				    
 		}		 
-
 		if (event.mouseButton.button == sf::Mouse::Button::Left)
 		{
 			RugbyMen* pEntitySelected = GetPlayerSelected();
@@ -137,22 +138,16 @@ void GameScene::OnEvent(const sf::Event& event)
 			    
 		}
 	}
-
-	
-	
 }
 
 void GameScene::OnUpdate()
 {
-	/*if (pEntitySelected != nullptr)
-	{
-		sf::Vector2f position = pEntitySelected->GetPosition();
-	}*/
-	sf::Color color(100, 10, 10, 255);
+	
 	if (DebugMod)
 	{
 		for (int i = 0; i < NUMBER_OF_AREA; i++)
 		{
+			sf::Color color(100, 10, 10, 255);
 			const Zone& aabb = mZone[i];
 			Debug::DrawRectangle(aabb.xMin, aabb.yMin, aabb.xMax - aabb.xMin, aabb.yMax - aabb.yMin, color);
 			color = sf::Color(100, 10 + (i * 50), 10, 255);
@@ -167,12 +162,12 @@ void GameScene::OnUpdate()
 		const Zone& bbaa = mGoal[i];
 		Debug::DrawRectangle(bbaa.xMin, bbaa.yMin, bbaa.xMax, bbaa.yMax, sf::Color::White);
 	}
-	UpdateScore();
+	AssembleScore();
 	Debug::DrawText(10, 10, mScore, sf::Color::White);
 
 }
 
-void GameScene::UpdateScore()
+void GameScene::AssembleScore()
 {
 	mScore = " Score :" + std::to_string(mGreenScore) + " | " + std::to_string(mRedScore);
 }
@@ -264,6 +259,10 @@ void GameScene::DrawEnablePass()
 		
 	}
 
+}
+RugbyMen** GameScene::GetRugbyMen()
+{
+	return rugby;
 }
 
 Ball* GameScene::GetBall()
